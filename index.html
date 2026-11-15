@@ -714,6 +714,7 @@ function submit(){
     </div>`;
   $("#retry").onclick=reset;
   $("#onlyWrong").onchange=e=>{ Q.forEach(q=>{ $("#q"+q.n).hidden = e.target.checked && q._g===1; }); };
+  refreshAiButtons(); updateAiNote();
   $("#submitBtn").disabled=true; $("#submitBtn").textContent="Submitted";
   progress();
   recordCompletion();
@@ -725,7 +726,7 @@ function reset(){
   state={answers:{},submitted:false};
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
   $("#results").hidden=true; $("#submitBtn").disabled=false; $("#submitBtn").textContent="Submit answers";
-  build(); progress(); window.scrollTo({top:0});
+  build(); progress(); updateAiNote(); window.scrollTo({top:0});
 }
 
 $("#submitBtn").onclick=()=>{
@@ -852,6 +853,19 @@ function buildPrompt(q){
     L.push(`Correct answer: ${correctPlain(q)}`);
     L.push(q._g===1 ? "I got this right. Please check my understanding is solid." : "I got this wrong. Please focus on where my thinking went wrong.");
   }
+  if (!state.submitted) {
+    L.push("");
+    L.push("IMPORTANT: Do NOT tell me the answer or which option is correct. I want to work it out myself first.");
+    L.push("");
+    L.push("Please organise your reply like this:");
+    L.push("1. Key concept – explain the C concept this question tests in 2–3 simple sentences.");
+    L.push(q.code || q.w===9 ? "2. Hint – tell me which line or step of the code to focus on, without working out the final result." : "2. Hint – one nudge in the right direction, without solving it.");
+    L.push("3. Similar example – a different small example of the same idea (with different values), fully worked out.");
+    L.push("4. Check yourself – one question I should ask myself before choosing my answer.");
+    L.push("");
+    L.push("Keep it short and beginner-friendly. Only use concepts from an introductory C course (variables, selection, loops, arrays, strings and functions).");
+    return L.join("\n");
+  }
   L.push("");
   L.push("Please organise your answer like this:");
   L.push("1. Key concept – explain the C concept this question tests in 2–3 simple sentences.");
@@ -865,7 +879,7 @@ function buildPrompt(q){
   return L.join("\n");
 }
 
-function aiLabel(){ return "Ask " + AI_PROVIDERS[aiChoice].name; }
+function aiLabel(){ const n=AI_PROVIDERS[aiChoice].name; return state.submitted ? "Explain with " + n : "Hint from " + n; }
 function refreshAiButtons(){ document.querySelectorAll(".ai-btn .ai-name").forEach(s=>s.textContent=aiLabel()); }
 function toast(msg){
   const t=$("#toast"); t.textContent=msg; t.hidden=false;
@@ -891,7 +905,7 @@ document.addEventListener("click", async e=>{
   const copied = await copyText(prompt);
   const fb=document.querySelector(`#q${q.n} .ai-fallback p`); if(fb) fb.textContent=`Copy this prompt and paste it into ${prov.name}:`;
   if (prov.prefill) {
-    toast(`Opening ${prov.name} with your question.` + (copied ? " The prompt is also copied, in case it doesn't fill in." : ""));
+    toast(`Opening ${prov.name} ${state.submitted ? "for a full explanation" : "for a hint"}.` + (copied ? " The prompt is also copied, in case it doesn't fill in." : ""));
   } else {
     if (copied) toast(`Prompt copied. Paste it into ${prov.name} (Ctrl+V).`);
     else { toast(`Copy the prompt below, then paste it into ${prov.name}.`); showPromptBox(q, prompt); }
@@ -905,7 +919,8 @@ function initAiPicker(){
 }
 function updateAiNote(){
   const p=AI_PROVIDERS[aiChoice];
-  $("#aiNote").textContent = p.prefill ? `Opens ${p.name} with the question already typed in.` : `${p.name} can't be pre-filled, so the prompt is copied for you to paste.`;
+  const mode = state.submitted ? "Gives a full explanation of your answer." : "Before you submit, it gives hints only. Full explanations unlock after you submit.";
+  $("#aiNote").textContent = mode + " " + (p.prefill ? `Opens ${p.name} with the question typed in.` : `${p.name} can't be pre-filled, so the prompt is copied for you to paste.`);
 }
 
 load(); build(); progress(); initAiPicker(); renderCount(); initCounter();
