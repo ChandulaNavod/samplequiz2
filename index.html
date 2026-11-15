@@ -150,7 +150,8 @@ select.bad{border-color:var(--bad);background:var(--bad-soft)}
 .taken .what span{font-size:13px;color:var(--muted)}
 .taken .stat{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .taken .stat b{color:var(--ink)}
-.scope{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;font-size:15px;max-width:62ch}
+.scope{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 18px;font-size:15px;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media (max-width:480px){.scope{padding:12px 14px}}
 .scope b{color:var(--accent)}
 .scenario{display:flex;flex-direction:column;gap:10px}
 .scenario p{margin:0;max-width:65ch}
