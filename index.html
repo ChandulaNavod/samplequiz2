@@ -157,6 +157,17 @@ select.bad{border-color:var(--bad);background:var(--bad-soft)}
 .scenario p{margin:0;max-width:65ch}
 pre.block.tall{max-height:520px;overflow:auto}
 section.week,.q{scroll-margin-top:96px}
+.ai-setting{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.ai-setting label{font-weight:700;color:var(--ink)}
+.ai-setting select{font-family:var(--f-body);font-size:14px;padding:6px 10px}
+.qtools{display:flex;justify-content:flex-end}
+.ai-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.ai-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ai-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ai-fallback{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ai-fallback p{margin:0;color:var(--muted)}
+.ai-fallback textarea{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:12px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:min(520px, calc(100% - 32px));box-shadow:0 6px 24px rgba(0,0,0,.25)}
 footer{color:var(--muted);font-size:13px;text-align:left;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 footer p{margin:0}
 footer .credit{color:var(--ink);font-size:14px}
@@ -183,6 +194,7 @@ img{max-width:100%}
       <span class="tag">Ordering</span>
     </div>
     <div class="scope" id="scope"><b>Covers Weeks 1–8 only.</b> <span>Pointers, structs, file handling and recursion come later in the module and are not included in this quiz.</span></div>
+    <div class="ai-setting"><label for="aiPick">Ask AI with</label><select id="aiPick"></select><span id="aiNote"></span></div>
   </header>
 
   <div class="taken" id="taken" aria-live="polite">
@@ -209,6 +221,7 @@ img{max-width:100%}
   <main id="quiz" style="display:flex;flex-direction:column;gap:28px"></main>
 
   <footer><p>Built from the MOD003212 Week 1–8 lecture slides and the in-class test practice questions. Your answers stay in your own browser. When you submit, the shared count above goes up by one, retakes included. Your answers and score are not sent anywhere.</p><p class="credit">Created by Chandula Navod</p></footer>
+  <div id="toast" role="status" hidden></div>
 </div>
 
 <script>
@@ -601,7 +614,7 @@ function card(q){
     }
     html+=`</div>`;
   }
-  html+=`<div class="explain" hidden></div>`;
+  html+=`<div class="explain" hidden></div>` + aiButtonHtml(q);
   el.innerHTML=html;
   bind(el,q);
   return el;
@@ -777,7 +790,125 @@ async function recordCompletion(){
   }catch(e){ console.warn("[counter] up failed:", e.message); renderCount("Your result couldn't be added to the count. Check your connection."); }
 }
 
-load(); build(); progress(); renderCount(); initCounter();
+const COURSE_NAME = "MOD003212 Introduction to Programming (C)";
+/* ---------- AI help ---------- */
+const AI_PROVIDERS = {
+  chatgpt:    {name:"ChatGPT",    url:p=>"https://chatgpt.com/?q="+encodeURIComponent(p), prefill:true},
+  claude:     {name:"Claude",     url:p=>"https://claude.ai/new?q="+encodeURIComponent(p), prefill:true},
+  perplexity: {name:"Perplexity", url:p=>"https://www.perplexity.ai/search?q="+encodeURIComponent(p), prefill:true},
+  gemini:     {name:"Gemini",     url:()=>"https://gemini.google.com/app", prefill:false},
+  copilot:    {name:"Copilot",    url:()=>"https://copilot.microsoft.com/", prefill:false}
+};
+const AI_KEY = "quiz-ai-provider";
+let aiChoice = "chatgpt";
+try { const v = localStorage.getItem(AI_KEY); if (v && AI_PROVIDERS[v]) aiChoice = v; } catch(e){}
+
+function toText(html){
+  const d = document.createElement("div");
+  d.innerHTML = String(html).replace(/<br\s*\/?>/gi, "\n").replace(/<sup>(.*?)<\/sup>/gi, "^$1");
+  return d.textContent.replace(/[ \t]+\n/g, "\n").trim();
+}
+function answerText(q, a){
+  if (q.type==="mcq") return typeof a==="number" ? `${LETTERS[a]}) ${toText(q.o[a])}` : "";
+  if (q.type==="multi") return Array.isArray(a)&&a.length ? a.slice().sort().map(k=>`${LETTERS[k]}) ${toText(q.o[k])}`).join("; ") : "";
+  if (q.type==="fill") return typeof a==="string" ? a.trim() : "";
+  if (q.type==="dropdown") return Array.isArray(a) ? q.blanks.map((b,k)=>`Blank ${k+1}: ${a[k]==null?"(none)":toText(b.o[a[k]])}`).join("; ") : "";
+  if (q.type==="order") return Array.isArray(a) ? a.map((v,k)=>`${k+1}. ${v==null?"(none)":toText(q.o[v])}`).join("; ") : "";
+  return "";
+}
+function correctPlain(q){
+  if (q.type==="mcq") return `${LETTERS[q.a]}) ${toText(q.o[q.a])}`;
+  if (q.type==="multi") return q.a.map(k=>`${LETTERS[k]}) ${toText(q.o[k])}`).join("; ");
+  if (q.type==="fill") return q.accept[0];
+  if (q.type==="dropdown") return q.blanks.map((b,k)=>`Blank ${k+1}: ${toText(b.o[b.a])}`).join("; ");
+  if (q.type==="order") return q.o.map((o,k)=>`${k+1}. ${toText(o)}`).join("; ");
+}
+function buildPrompt(q){
+  const kind = {mcq:"Multiple choice (one correct answer)", multi:"Multiple answer (select ALL that apply)", fill:"Fill in the blank", dropdown:"Fill in the blanks (choose from options)", order:"Put the items in the correct order"}[q.type];
+  const L = [];
+  L.push(`I'm revising for my ${typeof COURSE_NAME!=="undefined"?COURSE_NAME:"course"} test. Please help me with this practice question.`);
+  L.push("");
+  L.push(`Topic: ${SECTION_LABEL(q.w)} – ${WEEKS[q.w]}`);
+  L.push(`Question type: ${kind}`);
+  if (q.w===9 && typeof SCENARIO_CODE!=="undefined") {
+    L.push(""); L.push("Scenario: " + toText(SCENARIO_INTRO));
+    L.push("Scenario code:"); L.push("```c"); L.push(SCENARIO_CODE); L.push("```");
+  }
+  L.push("");
+  if (q.type==="dropdown") {
+    L.push("Question: " + toText(q.text.replace(/\{(\d+)\}/g, (m,b)=>`[Blank ${+b+1}]`)));
+    q.blanks.forEach((b,k)=>L.push(`Options for Blank ${k+1}: ${b.o.map(toText).join(" | ")}`));
+  } else {
+    L.push("Question: " + toText(q.q));
+    if (q.pre) { L.push("Given:"); L.push(toText(q.pre)); }
+    if (q.code) { L.push("```c"); L.push(q.code); L.push("```"); }
+    if (q.type==="mcq"||q.type==="multi") { L.push("Options:"); q.o.forEach((o,k)=>L.push(`${LETTERS[k]}) ${toText(o)}`)); }
+    if (q.type==="order") { L.push("Items to order (currently shuffled):"); shuffledIdx(q).forEach(k=>L.push(`- ${toText(q.o[k])}`)); }
+  }
+  if (state.submitted) {
+    const mine = answerText(q, state.answers[q.i]);
+    L.push("");
+    L.push(`My answer: ${mine || "(I didn't answer)"}`);
+    L.push(`Correct answer: ${correctPlain(q)}`);
+    L.push(q._g===1 ? "I got this right. Please check my understanding is solid." : "I got this wrong. Please focus on where my thinking went wrong.");
+  }
+  L.push("");
+  L.push("Please organise your answer like this:");
+  L.push("1. Key concept – explain the C concept this question tests in 2–3 simple sentences.");
+  L.push(q.code || q.w===9 ? "2. Step-by-step working – trace the code line by line, showing the value of each variable as it changes." : "2. Step-by-step working – reason through the question one step at a time.");
+  L.push("3. Answer – state the correct answer clearly" + (q.type==="mcq"||q.type==="multi" ? " (with the option letter)." : "."));
+  if (q.type==="mcq"||q.type==="multi") L.push("4. Why the other options are wrong – one short line each.");
+  else L.push("4. Common mistake – the most likely wrong answer and why it's wrong.");
+  L.push("5. Exam tip – one short tip to remember for similar questions.");
+  L.push("");
+  L.push("Keep it short and beginner-friendly. Only use concepts from an introductory C course (variables, selection, loops, arrays, strings and functions).");
+  return L.join("\n");
+}
+
+function aiLabel(){ return "Ask " + AI_PROVIDERS[aiChoice].name; }
+function refreshAiButtons(){ document.querySelectorAll(".ai-btn .ai-name").forEach(s=>s.textContent=aiLabel()); }
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.hidden=false;
+  clearTimeout(toast._t); toast._t=setTimeout(()=>{t.hidden=true;},4500);
+}
+function showPromptBox(q, text){
+  const box=document.querySelector(`#q${q.n} .ai-fallback`); if(!box) return;
+  box.hidden=false; const ta=box.querySelector("textarea"); ta.value=text; ta.focus(); ta.select();
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch(e){ return false; }
+}
+function aiButtonHtml(q){
+  return `<div class="qtools"><a class="ai-btn" href="#" target="_blank" rel="noopener" data-i="${q.i}">
+    <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 1.5l1.9 4.6 4.6 1.9-4.6 1.9L10 14.5l-1.9-4.6L3.5 8l4.6-1.9z" fill="currentColor"/><path d="M15.5 13l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor"/></svg>
+    <span class="ai-name">${aiLabel()}</span></a></div>
+    <div class="ai-fallback" hidden><p>Copy this prompt and paste it into ${"{AI}"}:</p><textarea readonly rows="6" aria-label="AI prompt"></textarea></div>`;
+}
+document.addEventListener("click", async e=>{
+  const a=e.target.closest(".ai-btn"); if(!a) return;
+  const q=Q[+a.dataset.i]; const prov=AI_PROVIDERS[aiChoice]; const prompt=buildPrompt(q);
+  a.href = prov.url(prompt);
+  const copied = await copyText(prompt);
+  const fb=document.querySelector(`#q${q.n} .ai-fallback p`); if(fb) fb.textContent=`Copy this prompt and paste it into ${prov.name}:`;
+  if (prov.prefill) {
+    toast(`Opening ${prov.name} with your question.` + (copied ? " The prompt is also copied, in case it doesn't fill in." : ""));
+  } else {
+    if (copied) toast(`Prompt copied. Paste it into ${prov.name} (Ctrl+V).`);
+    else { toast(`Copy the prompt below, then paste it into ${prov.name}.`); showPromptBox(q, prompt); }
+  }
+});
+function initAiPicker(){
+  const sel=$("#aiPick"); if(!sel) return;
+  sel.innerHTML=Object.entries(AI_PROVIDERS).map(([k,p])=>`<option value="${k}"${k===aiChoice?" selected":""}>${p.name}</option>`).join("");
+  sel.onchange=()=>{ aiChoice=sel.value; try{localStorage.setItem(AI_KEY,aiChoice);}catch(e){} refreshAiButtons(); updateAiNote(); };
+  updateAiNote();
+}
+function updateAiNote(){
+  const p=AI_PROVIDERS[aiChoice];
+  $("#aiNote").textContent = p.prefill ? `Opens ${p.name} with the question already typed in.` : `${p.name} can't be pre-filled, so the prompt is copied for you to paste.`;
+}
+
+load(); build(); progress(); initAiPicker(); renderCount(); initCounter();
 </script>
 </body>
 </html>
