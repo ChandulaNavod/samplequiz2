@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="50-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–8): variables, selection, loops, arrays, strings, functions and a practice code scenario. Get your score and the correct answers instantly.">
+<meta name="description" content="89-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–11) with Easy, Medium and Hard questions and three code scenarios. Get your score and the correct answers instantly.">
 <meta name="author" content="Chandula Navod">
 <meta name="theme-color" content="#0F151D">
-<!-- Link previews -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CINEC ARU Batch 02">
 <meta property="og:title" content="CINEC ARU Batch 02 · Quiz 02 – Introduction to Programming Revision Quiz">
-<meta property="og:description" content="50-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–8): variables, selection, loops, arrays, strings, functions and a practice code scenario. Get your score and the correct answers instantly.">
+<meta property="og:description" content="89-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–11) with Easy, Medium and Hard questions and three code scenarios. Get your score and the correct answers instantly.">
 <meta property="og:url" content="https://chandulanavod.github.io/samplequiz2/">
 <meta property="og:image" content="https://chandulanavod.github.io/samplequiz2/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +17,7 @@
 <meta property="og:image:alt" content="Introduction to Programming Revision Quiz – CINEC ARU Batch 02, Quiz 02">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CINEC ARU Batch 02 · Quiz 02 – Introduction to Programming Revision Quiz">
-<meta name="twitter:description" content="50-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–8): variables, selection, loops, arrays, strings, functions and a practice code scenario. Get your score and the correct answers instantly.">
+<meta name="twitter:description" content="89-question C programming revision quiz for CINEC ARU Batch 02 (MOD003212, Weeks 1–11) with Easy, Medium and Hard questions and three code scenarios. Get your score and the correct answers instantly.">
 <meta name="twitter:image" content="https://chandulanavod.github.io/samplequiz2/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121A26'/%3E%3Cpath d='M18 31v10c0 5 6.3 8 14 8s14-3 14-8V31L32 37z' fill='%232B57E0'/%3E%3Cpath d='M32 14l26 11-26 11L6 25z' fill='%235B86FF'/%3E%3Cpath d='M32 25l19 5v11' fill='none' stroke='%23A9C1FF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='51' cy='43.5' r='3.2' fill='%23A9C1FF'/%3E%3C/svg%3E">
 <title>Introduction to Programming Quiz</title>
@@ -52,7 +51,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
 .wrap{max-width:760px;margin:0 auto;padding-block:32px 96px;display:flex;flex-direction:column;gap:28px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-.mono{font-family:var(--f-mono)}
 
 header.intro{display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -62,6 +60,17 @@ h1{font-size:clamp(30px,6vw,44px);font-weight:800;line-height:1.05;letter-spacin
 .lede{color:var(--muted);max-width:62ch;margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .tag{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--surface)}
+
+/* difficulty */
+.diff{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.diff.easy{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.diff.medium{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.diff.hard{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.filter b{color:var(--ink)}
+.chip{font-family:var(--f-body);font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip .c{font-family:var(--f-mono);font-weight:400;opacity:.8;margin-left:4px}
 
 /* sticky bar */
 .bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);
@@ -75,12 +84,12 @@ button.ghost{background:transparent;color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 
-/* confirm strip */
 .confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:8px;padding:12px 14px;width:100%}
 .confirm p{margin:0;flex:1;min-width:200px}
 
 /* results */
 .results{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.results h3{font-size:16px}
 .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .score .big{font-family:var(--f-display);font-weight:800;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
 .score .of{color:var(--muted);font-size:18px}
@@ -92,12 +101,11 @@ button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toggle{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
 
-/* week sections */
+/* sections & cards */
 section.week{display:flex;flex-direction:column;gap:14px}
 .week-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:8px}
 .week-head h2{font-size:24px;font-weight:800}
 .week-head .eyebrow{color:var(--accent)}
-
 .q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
 .q.correct{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
 .q.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
@@ -111,9 +119,8 @@ section.week{display:flex;flex-direction:column;gap:14px}
 .verdict.bad{background:var(--bad-soft);color:var(--bad)}
 .verdict.part{background:var(--warn-soft);color:var(--warn)}
 .prompt{margin:0;font-size:17px}
-.prompt code,.explain code,.opt code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.prompt code,.explain code,.opt code,.sentence code,.scenario code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 pre.block{font-family:var(--f-mono);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0;overflow-x:auto;line-height:1.5}
-
 .opts{display:flex;flex-direction:column;gap:8px}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
 label.opt:hover{border-color:var(--accent)}
@@ -124,12 +131,10 @@ label.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 label.opt .mark{margin-left:auto;font-family:var(--f-mono);font-size:12px;font-weight:600;white-space:nowrap}
 .locked label.opt{cursor:default}
 .locked label.opt:hover{border-color:inherit}
-
 .fillin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-input.text{font-family:var(--f-mono);font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+input.text{font-family:var(--f-mono);font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
 input.text.ok{border-color:var(--ok);background:var(--ok-soft)}
 input.text.bad{border-color:var(--bad);background:var(--bad-soft)}
-
 .sentence{line-height:2.4;font-size:17px;margin:0}
 select{font-family:var(--f-mono);font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
 select.ok{border-color:var(--ok);background:var(--ok-soft)}
@@ -137,7 +142,6 @@ select.bad{border-color:var(--bad);background:var(--bad-soft)}
 .steps{display:flex;flex-direction:column;gap:8px}
 .step{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .step .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);width:56px}
-
 .explain{border-top:1px dashed var(--line);padding-top:10px;font-size:15px;display:flex;flex-direction:column;gap:4px}
 .explain .ans{font-weight:700}
 .explain p{margin:0}
@@ -155,6 +159,7 @@ select.bad{border-color:var(--bad);background:var(--bad-soft)}
 .scope b{color:var(--accent)}
 .scenario{display:flex;flex-direction:column;gap:10px}
 .scenario p{margin:0;max-width:65ch}
+.scenario .label{font-size:13px;font-weight:700;color:var(--muted)}
 pre.block.tall{max-height:520px;overflow:auto}
 section.week,.q{scroll-margin-top:96px}
 .ai-setting{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
@@ -182,18 +187,25 @@ img{max-width:100%}
 <body>
 <div class="wrap">
   <header class="intro">
-    <div class="eyebrow"><span class="bits">0011 0010</span> &nbsp;50 questions · MOD003212 · C programming</div>
+    <div class="eyebrow"><span class="bits" id="qBits">0101 1001</span> &nbsp;<span id="qCount">89</span> questions · MOD003212 · C programming</div>
     <p class="batch">CINEC ARU Batch 02 · Quiz 02</p>
     <h1>Introduction to Programming Revision Quiz</h1>
-    <p class="lede">Covers variables and input/output, selection, casting, loops, testing, arrays, strings and functions in C, plus a practice code scenario in the style of the in-class test. Answer everything, then press <b>Submit</b> to see your score, which answers were right or wrong, and the correct answer with a short explanation for each.</p>
+    <p class="lede">Covers the whole module: variables, selection, casting, loops, testing, arrays, strings, functions, pointers, files, sorting and searching, 2D arrays and recursion. It ends with three code scenarios in the style of the in-class test, two of them harder. Answer the questions, then press <b>Submit</b> to see your score and the correct answer with an explanation for each.</p>
     <div class="legend">
       <span class="tag">MCQ: pick one</span>
       <span class="tag">Multiple answer: pick all that apply</span>
       <span class="tag">Fill in the blank</span>
       <span class="tag">Dropdown</span>
+      <span class="tag">Matching</span>
       <span class="tag">Ordering</span>
     </div>
-    <div class="scope" id="scope"><b>Covers Weeks 1–8 only.</b> <span>Pointers, structs, file handling and recursion come later in the module and are not included in this quiz.</span></div>
+    <div class="scope" id="scope"><b>Covers Weeks 1–11, the full module.</b> <span>Every question is marked <span class="diff easy">Easy</span>, <span class="diff medium">Medium</span> or <span class="diff hard">Hard</span>. Scenarios B and C are the hardest, so try them last.</span></div>
+    <div class="filter" role="group" aria-label="Show questions by difficulty"><b>Show</b>
+      <button type="button" class="chip" data-f="all" aria-pressed="true">All<span class="c" data-c="all"></span></button>
+      <button type="button" class="chip" data-f="easy" aria-pressed="false">Easy<span class="c" data-c="easy"></span></button>
+      <button type="button" class="chip" data-f="medium" aria-pressed="false">Medium<span class="c" data-c="medium"></span></button>
+      <button type="button" class="chip" data-f="hard" aria-pressed="false">Hard<span class="c" data-c="hard"></span></button>
+    </div>
     <div class="ai-setting"><label for="aiPick">Ask AI with</label><select id="aiPick"></select><span id="aiNote"></span></div>
   </header>
 
@@ -205,7 +217,7 @@ img{max-width:100%}
 
   <div class="bar" id="bar">
     <div class="progress">
-      <div class="progress-label" id="progLabel">0 of 50 answered</div>
+      <div class="progress-label" id="progLabel">0 answered</div>
       <div class="track"><div class="fill" id="progFill"></div></div>
     </div>
     <button id="submitBtn" type="button">Submit answers</button>
@@ -220,10 +232,9 @@ img{max-width:100%}
 
   <main id="quiz" style="display:flex;flex-direction:column;gap:28px"></main>
 
-  <footer><p>Built from the MOD003212 Week 1–8 lecture slides and the in-class test practice questions. Your answers stay in your own browser. When you submit, the shared count above goes up by one, retakes included. Your answers and score are not sent anywhere.</p><p class="credit">Created by Chandula Navod</p></footer>
+  <footer><p>Built from the MOD003212 Week 1–11 lecture slides and the in-class test practice questions. Your answers stay in your own browser. When you submit, the shared count above goes up by one, retakes included. Your answers and score are not sent anywhere.</p><p class="credit">Created by Chandula Navod</p></footer>
   <div id="toast" role="status" hidden></div>
 </div>
-
 <script>
 const WEEKS = {
   1: "Programs, Variables & Input/Output",
@@ -234,12 +245,18 @@ const WEEKS = {
   6: "for Loops, Arrays & Strings",
   7: "Arrays II: Parallel Arrays",
   8: "Functions & Activity Diagrams",
-  9: "Practice Scenario: Café Order Tracker"
+  9: "Pointers & Files",
+  10: "Sorting, Searching & Error Handling",
+  11: "2D Arrays, Recursion & More Strings",
+  12: "Scenario A: Café Order Tracker",
+  13: "Scenario B: Bus Seat Planner",
+  14: "Scenario C: Book Club Log"
 };
-const SECTION_LABEL = w => w <= 8 ? `Week ${w}` : "Scenario";
+const SECTION_LABEL = w => w <= 11 ? `Week ${w}` : `Scenario ${"ABC"[w-12]}`;
 
-const SCENARIO_INTRO = `A small café needs a program that records up to 5 orders. Each order stores which item was bought (0 = Tea, 1 = Coffee, 2 = Muffin) and how many. Orders of 3 or more of an item get 10% off. Read the code carefully, then answer the questions that follow. Prices are in rupees.`;
-const SCENARIO_CODE = String.raw`#include <stdio.h>
+const SCENARIOS = {
+12: {level:"Medium", intro:`A small café needs a program that records up to 5 orders. Each order stores which item was bought (0 = Tea, 1 = Coffee, 2 = Muffin) and how many. Orders of 3 or more of an item get 10% off. Prices are in rupees. Read the code carefully, then answer the questions that follow.`,
+code:String.raw`#include <stdio.h>
 
 #define MAX_ORDERS 5
 #define OPT_ADD 1
@@ -303,55 +320,225 @@ float orderTotal(short item, short qty) {
     }
 
     return total;
-}`;
+}`},
+13: {level:"Hard", intro:`A bus company needs a small program to manage a 3-row, 4-column seat map. A seat holds 1 if it is taken and 0 if it is free. The program counts free and taken seats, books seats, finds the first free seat, and sorts a list of fares from highest to lowest with bubble sort. Several functions send results back through pointers. Read the code carefully, then answer the questions that follow.`,
+code:String.raw`#include <stdio.h>
+
+#define ROWS 3
+#define COLS 4
+#define FARE_COUNT 5
+
+void countSeats(int seats[ROWS][COLS], int *freeCount, int *takenCount);
+int bookSeat(int seats[ROWS][COLS], int row, int col);
+int findFirstFree(int seats[ROWS][COLS], int *row, int *col);
+void sortFares(float fares[], int n);
+
+int main() {
+    int seats[ROWS][COLS] = {
+        { 1, 0, 1, 1 },
+        { 0, 0, 1, 0 },
+        { 1, 1, 1, 0 }
+    };
+    float fares[FARE_COUNT] = { 450.0f, 300.0f, 520.0f, 300.0f, 275.0f };
+    int freeSeats, takenSeats, r, c;
+
+    countSeats(seats, &freeSeats, &takenSeats);
+    printf("Free: %d, Taken: %d\n", freeSeats, takenSeats);
+
+    if (bookSeat(seats, 1, 1)) {
+        printf("Booked 1-1\n");
+    }
+    if (!bookSeat(seats, 0, 2)) {
+        printf("Seat 0-2 unavailable\n");
+    }
+
+    if (findFirstFree(seats, &r, &c)) {
+        printf("First free: row %d, col %d\n", r, c);
+    }
+
+    sortFares(fares, FARE_COUNT);
+    for (int i = 0; i < FARE_COUNT; i++) {
+        printf("%.0f ", fares[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+void countSeats(int seats[ROWS][COLS], int *freeCount, int *takenCount) {
+    *freeCount = 0;
+    *takenCount = 0;
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            if (seats[i][j] == 1) {
+                (*takenCount)++;
+            } else {
+                (*freeCount)++;
+            }
+        }
+    }
+}
+
+int bookSeat(int seats[ROWS][COLS], int row, int col) {
+    if (row < 0 || row >= ROWS || col < 0 || col >= COLS) {
+        return 0;
+    }
+    if (seats[row][col] == 1) {
+        return 0;
+    }
+    seats[row][col] = 1;
+    return 1;
+}
+
+int findFirstFree(int seats[ROWS][COLS], int *row, int *col) {
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            if (seats[i][j] == 0) {
+                *row = i;
+                *col = j;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void sortFares(float fares[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (fares[j] < fares[j + 1]) {
+                float temp = fares[j];
+                fares[j] = fares[j + 1];
+                fares[j + 1] = temp;
+            }
+        }
+    }
+}`},
+14: {level:"Hard", intro:`A book club keeps its reading list in a text file called <code>books.csv</code>. Each line holds the number of pages and the title, separated by a comma. The program loads the file, adds up the pages with a recursive function, counts titles that contain a word, and saves the long books to a second file. The file contains exactly these five lines:`,
+file:`320,The Silent River
+180,Into the Woods
+450,Gather the Stars
+95,Moonlight Notes
+300,Theory of Rain`,
+code:String.raw`#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+
+#define MAX_BOOKS 10
+
+char titles[MAX_BOOKS][51];
+int pages[MAX_BOOKS];
+int bookCount = 0;
+
+int loadBooks(char fileName[]);
+int totalPages(int index);
+int countMatches(char word[]);
+void saveLong(char fileName[], int minPages);
+
+int main() {
+    if (!loadBooks("books.csv")) {
+        return 1;
+    }
+    printf("Books: %d\n", bookCount);
+    printf("Total pages: %d\n", totalPages(bookCount - 1));
+    printf("Titles with \"the\": %d\n", countMatches("the"));
+    saveLong("long.csv", 300);
+    return 0;
+}
+
+int loadBooks(char fileName[]) {
+    FILE *f = fopen(fileName, "r");
+    if (f == NULL) {
+        printf("Error opening %s: %s\n", fileName, strerror(errno));
+        return 0;
+    }
+    while (bookCount < MAX_BOOKS) {
+        int result = fscanf(f, "%d,%[^\n]", &pages[bookCount], titles[bookCount]);
+        if (result != 2) {
+            break;
+        }
+        bookCount++;
+    }
+    fclose(f);
+    return 1;
+}
+
+int totalPages(int index) {
+    if (index < 0) {
+        return 0;
+    }
+    return pages[index] + totalPages(index - 1);
+}
+
+int countMatches(char word[]) {
+    int count = 0;
+    for (int i = 0; i < bookCount; i++) {
+        if (strstr(titles[i], word) != NULL) {
+            count++;
+        }
+    }
+    return count;
+}
+
+void saveLong(char fileName[], int minPages) {
+    FILE *f = fopen(fileName, "w");
+    if (f != NULL) {
+        for (int i = 0; i < bookCount; i++) {
+            if (pages[i] >= minPages) {
+                fprintf(f, "%d,%s\n", pages[i], titles[i]);
+            }
+        }
+        fclose(f);
+    }
+}`}
+};
 
 /* type: mcq (a = index), multi (a = [indices]), fill (accept = [strings]), dropdown (blanks), order (o in correct order)
-   code: shown in a code block (escaped automatically) */
+   d: difficulty easy | medium | hard.  code: shown in a code block (escaped automatically) */
 const Q = [
 /* ---------------- WEEK 1 ---------------- */
-{w:1,type:"multi",q:"Which of these are valid C variable names? Select all that apply.",
+{w:1,d:"easy",type:"multi",q:"Which of these are valid C variable names? Select all that apply.",
  o:["<code>totalPrice</code>","<code>2ndPlace</code>","<code>ticket_count</code>","<code>user age</code>","<code>score3</code>"],a:[0,2,4],
  e:"Names may only contain letters, numbers and underscores, and must not start with a number. <code>2ndPlace</code> starts with a digit and <code>user age</code> contains a space."},
-{w:1,type:"fill",q:"Which <code>scanf</code> placeholder captures a value into a <code>long</code> variable?",accept:["%ld","ld"],
+{w:1,d:"easy",type:"fill",q:"Which <code>scanf</code> placeholder captures a value into a <code>long</code> variable?",accept:["%ld","ld"],
  e:"<code>%d</code> is for int, <code>%hd</code> for short, <code>%ld</code> for long and <code>%c</code> for char."},
-{w:1,type:"mcq",q:"What does this code print?",code:String.raw`char letter = 65;
+{w:1,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`char letter = 65;
 printf("%c", letter);`,
  o:["65","A","a","Compilation error"],a:1,
  e:"A char holds a whole number, and each number stands for a character. 65 is the code for <code>A</code>, and <code>%c</code> prints it as a character."},
-{w:1,type:"mcq",q:"Why is the <code>&amp;</code> needed in <code>scanf(\"%d\", &amp;age);</code>?",
+{w:1,d:"easy",type:"mcq",q:"Why is the <code>&amp;</code> needed in <code>scanf(\"%d\", &amp;age);</code>?",
  o:["It makes the input a whole number","Without it, scanf is not allowed to change the contents of the variable","It prints the value after reading it","It is optional and only improves readability"],a:1,
  e:"The &amp; gives scanf the variable's memory address, so it can store the typed value there. Without it the variable is never changed."},
-{w:1,type:"dropdown",
+{w:1,d:"easy",type:"dropdown",
  text:"Running statements one after another is {0}. Choosing which block to run, like \"do this if it's before lunchtime\", is {1}. Repeating a block until something changes is {2}.",
  blanks:[{o:["sequence","selection","iteration"],a:0},{o:["sequence","selection","iteration"],a:1},{o:["sequence","selection","iteration"],a:2}],
- e:"These are the three flows of execution from Week 1: sequentially, selectively and iteratively."},
+ e:"These are the three flows of execution: sequential, selective and iterative."},
 
 /* ---------------- WEEK 2 ---------------- */
-{w:2,type:"mcq",q:"Which variable name follows the naming convention taught in the module?",
+{w:2,d:"easy",type:"mcq",q:"Which variable name follows the module's naming convention?",
  o:["<code>MyUsefulData</code>","<code>myUsefulData</code>","<code>MYUSEFULDATA</code>","<code>Myusefuldata</code>"],a:1,
  e:"Variables start with a lower-case letter, and every following word starts with a capital (camelCase). All-capitals with underscores is kept for constants."},
-{w:2,type:"mcq",q:"Which placeholder should you use with <code>scanf</code> to read a <code>double</code>?",
+{w:2,d:"easy",type:"mcq",q:"Which placeholder should you use with <code>scanf</code> to read a <code>double</code>?",
  o:["<code>%d</code>","<code>%f</code>","<code>%lf</code>","<code>%df</code>"],a:2,
  e:"<code>%f</code> is for float and <code>%lf</code> (lower-case L) is for double."},
-{w:2,type:"mcq",q:"What does this code print?",code:String.raw`int a = 17;
+{w:2,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`int a = 17;
 int b = 5;
 printf("%d %d", a / b, a % b);`,
  o:["3.4 2","3 2","3 3","2 3"],a:1,
  e:"Dividing two ints gives a whole-number result: 17 / 5 = 3. The modulus <code>%</code> gives the remainder: 17 % 5 = 2."},
-{w:2,type:"fill",q:"Complete the line so that <code>TICKET_PRICE</code> becomes a constant:<br><code>_______ TICKET_PRICE 7.5</code>",accept:["#define","# define"],
+{w:2,d:"easy",type:"fill",q:"Complete the line so that <code>TICKET_PRICE</code> becomes a constant:<br><code>_______ TICKET_PRICE 7.5</code>",accept:["#define","# define"],
  e:"Constants are created with <code>#define NAME value</code>. No data type or semicolon is needed."},
-{w:2,type:"mcq",q:"What is stored in <code>result</code>?",code:String.raw`int result = (4 + 2) * 3 - 10 / 4;`,
+{w:2,d:"medium",type:"mcq",q:"What is stored in <code>result</code>?",code:String.raw`int result = (4 + 2) * 3 - 10 / 4;`,
  o:["16","15.5","13","8"],a:0,
  e:"Brackets first: 4 + 2 = 6. Then multiplication and division: 6 * 3 = 18 and 10 / 4 = 2 (int division). Finally 18 − 2 = 16."},
 
 /* ---------------- WEEK 3 ---------------- */
-{w:3,type:"mcq",q:"What is the value of <code>total</code> after these lines run?",code:String.raw`int total = 20;
+{w:3,d:"medium",type:"mcq",q:"What is the value of <code>total</code> after these lines run?",code:String.raw`int total = 20;
 total -= 4;
 total *= 2;
 total %= 7;`,
  o:["32","4","5","16"],a:1,
  e:"20 − 4 = 16, then 16 × 2 = 32, then 32 % 7 = 4 (32 = 4 × 7 + 4)."},
-{w:3,type:"mcq",q:"What does this code print?",code:String.raw`int score = 65;
+{w:3,d:"easy",type:"mcq",q:"What does this code print?",code:String.raw`int score = 65;
 
 if (score >= 70) {
     printf("Distinction");
@@ -362,10 +549,10 @@ if (score >= 70) {
 }`,
  o:["Distinction","Pass","Fail","PassFail"],a:1,
  e:"65 is not ≥ 70, so the first branch is skipped. 65 ≥ 50 is true, so \"Pass\" prints and the rest of the chain is skipped."},
-{w:3,type:"multi",q:"For which values of <code>age</code> is the condition <code>age &lt; 18 || age &gt; 25</code> TRUE? Select all that apply.",
+{w:3,d:"medium",type:"multi",q:"For which values of <code>age</code> is the condition <code>age &lt; 18 || age &gt; 25</code> TRUE? Select all that apply.",
  o:["17","18","25","26","30"],a:[0,3,4],
  e:"OR is true if either side is true. 17 is under 18, and 26 and 30 are over 25. 18 and 25 fail both checks."},
-{w:3,type:"mcq",q:"What does this code print? (Look carefully at where the <code>break</code> statements are.)",code:String.raw`int code = 2;
+{w:3,d:"hard",type:"mcq",q:"What does this code print? (Look carefully at where the <code>break</code> statements are.)",code:String.raw`int code = 2;
 
 switch (code) {
     case 1:
@@ -380,72 +567,72 @@ switch (code) {
 }`,
  o:["B","BC","BCD","ABC"],a:1,
  e:"The switch jumps to <code>case 2</code> and prints B. There is no break there, so it carries on into case 3 and prints C, then stops at the break."},
-{w:3,type:"mcq",q:"Which statement about pseudocode is correct?",
+{w:3,d:"easy",type:"mcq",q:"Which statement about pseudocode is correct?",
  o:["It must compile before you write the real program","It has one standard syntax every programmer must follow","It is structured like code but written in simplified English","It can only describe programs that use loops"],a:2,
  e:"Pseudocode is a high-level description of how a program works, written in simplified English, with no standard syntax."},
 
 /* ---------------- WEEK 4 ---------------- */
-{w:4,type:"mcq",q:"What does this code print?",code:String.raw`int totalPrice = 30;
+{w:4,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`int totalPrice = 30;
 int people = 7;
 float each = totalPrice / people;
 printf("%.2f", each);`,
  o:["4.29","4.00","4.285714","Compilation error"],a:1,
  e:"Both values are ints, so the division gives 4 and the decimals are lost before the result is stored in the float. Casting is needed to get 4.29."},
-{w:4,type:"fill",q:"Fill in the cast so the division keeps its decimals:<br><code>float avg = _______ total / count;</code> (where <code>total</code> and <code>count</code> are ints)",accept:["(float)","(double)"],
+{w:4,d:"medium",type:"fill",q:"Fill in the cast so the division keeps its decimals:<br><code>float avg = _______ total / count;</code> (where <code>total</code> and <code>count</code> are ints)",accept:["(float)","(double)"],
  e:"Writing <code>(float)</code> in front converts <code>total</code> to a float just for that statement, so the division gives a decimal result."},
-{w:4,type:"mcq",q:"In a condition that mixes <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> without brackets, in which order are they worked out?",
+{w:4,d:"easy",type:"mcq",q:"In a condition that mixes <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> without brackets, in which order are they worked out?",
  o:["OR, then AND, then NOT","AND, then OR, then NOT","NOT, then AND, then OR","Left to right, whatever the operator"],a:2,
  e:"NOT first, AND second, OR last. Use brackets to make the order obvious."},
-{w:4,type:"mcq",q:"What does this code print?",code:String.raw`int userAge = 26;
-char nusCard = 'y';
+{w:4,d:"hard",type:"mcq",q:"What does this code print? Remember the order NOT, AND, OR.",code:String.raw`int temp = 36;
+char raining = 'y';
 
-if ((userAge >= 18 && userAge <= 25) || !(nusCard == 'n')) {
-    printf("Discount");
+if (!(temp < 25) && raining == 'n' || temp > 35) {
+    printf("Beach day");
 } else {
-    printf("No discount");
+    printf("Stay in");
 }`,
- o:["Discount","No discount","Nothing is printed","Compilation error"],a:0,
- e:"The age check is FALSE (26 is over 25). <code>nusCard == 'n'</code> is FALSE, so <code>!(…)</code> is TRUE. FALSE || TRUE = TRUE, so it prints \"Discount\"."},
-{w:4,type:"multi",q:"According to the Week 4 slides, which of these casts are allowed? Select all that apply.",
- o:["An <code>int</code> value cast to <code>float</code>","A <code>double</code> value cast to <code>int</code>","A <code>float</code> value cast to <code>short</code>","A string (<code>char[]</code>) cast to <code>int</code>"],a:[0,1,2],
- e:"Casting only works between compatible types: the numeric types int, short, long, float and double. A string cannot be cast to a number."},
+ o:["Beach day","Stay in","Nothing is printed","Compilation error"],a:0,
+ e:"<code>!(36 &lt; 25)</code> is TRUE. <code>raining == 'n'</code> is FALSE, so the AND part is FALSE. AND is worked out before OR, so it becomes FALSE || <code>36 &gt; 35</code> = FALSE || TRUE = TRUE, and \"Beach day\" prints."},
+{w:4,d:"medium",type:"multi",q:"Which of these casts work the way the comment says? Select all that apply.",
+ o:["<code>(float)7</code> gives 7.0","<code>(int)9.8</code> gives 9","<code>(short)12.5f</code> gives 12","<code>(int)\"42\"</code> gives the number 42"],a:[0,1,2],
+ e:"Casting converts between numeric types, and converting a decimal to a whole number drops the decimals (it does not round). A string like \"42\" is text, so casting it does not turn it into the number 42."},
 
 /* ---------------- WEEK 5 ---------------- */
-{w:5,type:"dropdown",
+{w:5,d:"medium",type:"dropdown",
  text:"With <code>int i = 10;</code> the loop <code>while (i &lt; 5) { printf(\"%d\", i); i++; } printf(\"done\");</code> prints {0}, but the same code written as <code>do { printf(\"%d\", i); i++; } while (i &lt; 5); printf(\"done\");</code> prints {1}.",
  blanks:[{o:["done","10done","1011121314done","nothing"],a:0},{o:["done","10done","1011121314done","nothing"],a:1}],
  e:"A while loop checks first, so with i = 10 its body never runs. A do..while runs its body at least once before checking, so 10 is printed once."},
-{w:5,type:"order",q:"Put the steps of a console menu in the order the slides describe.",
+{w:5,d:"easy",type:"order",q:"Put the steps of a console menu program in a sensible order.",
  o:["Show the options with printf()","Capture the user's choice with scanf() or getchar()","Run the code for that option with switch … case","Repeat the whole thing with do { … } while until the user chooses Exit"],
  e:"Show the menu, read the choice, act on it with a switch, then repeat with do..while until the user exits."},
-{w:5,type:"mcq",q:"A program accepts a month number from 1 to 12. Which set of values tests the boundaries properly?",
+{w:5,d:"medium",type:"mcq",q:"A program accepts a month number from 1 to 12. Which set of values tests the boundaries properly?",
  o:["1, 6, 12","0, 1, 12, 13","1, 2, 11, 12","−1, 0, 13, 14"],a:1,
  e:"Test both sides of each boundary: the last invalid and first valid value at the bottom (0, 1) and the last valid and first invalid at the top (12, 13)."},
-{w:5,type:"mcq",q:"A tester checks a cinema booking app only through its screens, typing inputs and comparing the outputs with the specification, without looking at the code. What type of testing is this?",
+{w:5,d:"easy",type:"mcq",q:"A tester checks a food delivery app only through its screens, typing inputs and comparing the outputs with the specification, without looking at the code. What type of testing is this?",
  o:["White box testing","Black box testing","Automated testing","Test Driven Design"],a:1,
  e:"Black box testing is user-oriented and tests through the interface, with no knowledge of the internal code needed."},
-{w:5,type:"mcq",q:"In which development approach does testing happen <b>continuously</b>, as the slides describe for this module?",
+{w:5,d:"easy",type:"mcq",q:"In which development approach is testing done <b>continuously</b> throughout development?",
  o:["Waterfall","Iterative","Agile","Test Driven Design"],a:2,
  e:"Waterfall tests near the end, Iterative at the end of each cycle, Agile continuously, and Test Driven Design writes the tests first."},
 
 /* ---------------- WEEK 6 ---------------- */
-{w:6,type:"mcq",q:"What does this code print?",code:String.raw`for (int i = 1; i <= 10; i += 3) {
+{w:6,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`for (int i = 1; i <= 10; i += 3) {
     printf("%d ", i);
 }`,
  o:["1 4 7","1 4 7 10","1 3 6 9","0 3 6 9"],a:1,
  e:"i takes the values 1, 4, 7 and 10. The next value, 13, fails <code>i &lt;= 10</code>, so the loop stops."},
-{w:6,type:"dropdown",
+{w:6,d:"easy",type:"dropdown",
  text:"In <code>for ( A ; B ; C )</code>, part A is the {0} and runs {1}. Part B is the stop condition and is checked {2}. Part C updates the variable and runs {3}.",
  blanks:[{o:["variable initialisation","stop condition","variable update"],a:0},
          {o:["once, at the start","before every repetition","after every repetition"],a:0},
          {o:["once, at the start","before every repetition","after every repetition"],a:1},
          {o:["once, at the start","before every repetition","after every repetition"],a:2}],
  e:"The order is A → B → code → C → B → code → C … until B is FALSE."},
-{w:6,type:"mcq",q:"What does this code print?",code:String.raw`int temps[] = { 12, 15, 9, 20, 18 };
+{w:6,d:"easy",type:"mcq",q:"What does this code print?",code:String.raw`int temps[] = { 12, 15, 9, 20, 18 };
 printf("%d", temps[3]);`,
  o:["9","20","18","15"],a:1,
  e:"Indexes start at 0: temps[0] = 12, temps[1] = 15, temps[2] = 9, temps[3] = 20."},
-{w:6,type:"mcq",q:"What does this code print?",code:String.raw`#include <string.h>
+{w:6,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`#include <string.h>
 ...
 char first[20] = "Hello";
 char second[20] = " World";
@@ -453,11 +640,11 @@ strcat(first, second);
 printf("%d", strlen(first));`,
  o:["5","6","11","20"],a:2,
  e:"<code>strcat</code> adds \" World\" to the end of \"Hello\", giving \"Hello World\". That is 11 characters including the space. <code>strlen</code> counts characters, not the array size."},
-{w:6,type:"mcq",q:"The user types <code>John Smith</code> and presses Enter. What is stored in <code>name</code>?",code:String.raw`char name[100];
+{w:6,d:"medium",type:"mcq",q:"The user types <code>John Smith</code> and presses Enter. What is stored in <code>name</code>?",code:String.raw`char name[100];
 scanf("%s", name);`,
  o:["John Smith","John","Smith","Nothing, scanf cannot read strings"],a:1,
- e:"<code>scanf(\"%s\", …)</code> stops at the first space, so only \"John\" is captured. Use fgets to read a whole sentence."},
-{w:6,type:"fill",q:"What number does this code print?",code:String.raw`int sum = 0;
+ e:"<code>scanf(\"%s\", …)</code> stops at the first space, so only \"John\" is captured. Use fgets, or <code>%[^\\n]</code>, to read a whole line."},
+{w:6,d:"medium",type:"fill",q:"What number does this code print?",code:String.raw`int sum = 0;
 
 for (int i = 1; i <= 5; i++) {
     if (i % 2 == 1) {
@@ -469,29 +656,34 @@ printf("%d", sum);`,accept:["9"],
  e:"Only the odd values are added: 1 + 3 + 5 = 9."},
 
 /* ---------------- WEEK 7 ---------------- */
-{w:7,type:"mcq",q:"A program uses the parallel arrays <code>ticketAmountPerSale[10]</code>, <code>typeOfTicketPerSale[10]</code> and <code>customerNames[10][201]</code>. At which index is all the information about the <b>third</b> sale stored?",
- o:["Index 3 in each array","Index 2 in each array","Index 3 in the first array only","A different index in each array"],a:1,
- e:"The same index is used across all the arrays for one sale. The first sale is at 0, so the third is at 2."},
-{w:7,type:"mcq",q:"What does this code print?",code:String.raw`float ticketPrices[] = { 3.5f, 2.5f, 2.0f };
-char ticketTypes[][10] = { "ADULT", "CHILD", "ELDERLY" };
-short type = 1;
-short amount = 4;
+{w:7,d:"easy",type:"mcq",q:"A gym app stores its members in the parallel arrays <code>memberIds[20]</code>, <code>planType[20]</code> and <code>memberNames[20][51]</code>. Where is all the information about the <b>8th</b> member stored?",
+ o:["Index 8 in each array","Index 7 in each array","Index 8 in the first array only","A different index in each array"],a:1,
+ e:"Parallel arrays use the same index for one record across every array. Counting starts at 0, so the 8th member is at index 7."},
+{w:7,d:"hard",type:"mcq",q:"What does this code print?",code:String.raw`float lapTimes[] = { 62.5f, 58.0f, 60.25f };
+char riders[][8] = { "Asha", "Ben", "Chen" };
+int best = 0;
 
-printf("%s x%d = %.2f", ticketTypes[type], amount, amount * ticketPrices[type]);`,
- o:["ADULT x4 = 14.00","CHILD x4 = 10.00","CHILD x4 = 8.00","ELDERLY x4 = 8.00"],a:1,
- e:"Index 1 is \"CHILD\" in the names array and 2.5 in the prices array, so 4 × 2.5 = 10.00."},
-{w:7,type:"mcq",q:"What does the declaration <code>char customerNames[10][201];</code> hold?",
- o:["One name of up to 2,010 characters","10 names, each up to 200 characters","201 names, each up to 10 characters","10 single characters"],a:1,
- e:"It is an array of 10 strings. Each string has room for 201 chars: up to 200 characters plus the null character <code>'\\0'</code>."},
+for (int i = 1; i < 3; i++) {
+    if (lapTimes[i] < lapTimes[best]) {
+        best = i;
+    }
+}
+
+printf("%s %.1f", riders[best], lapTimes[best]);`,
+ o:["Asha 62.5","Ben 58.0","Chen 60.2","Ben 58"],a:1,
+ e:"best starts at 0 (62.5). At i = 1, 58.0 is smaller, so best = 1. At i = 2, 60.25 is not smaller than 58.0. Index 1 is \"Ben\" and <code>%.1f</code> prints 58.0."},
+{w:7,d:"easy",type:"mcq",q:"What does the declaration <code>char cityNames[25][31];</code> hold?",
+ o:["One name of up to 775 characters","25 names, each up to 30 characters","31 names, each up to 25 characters","25 single characters"],a:1,
+ e:"It is an array of 25 strings. Each one has room for 31 chars: up to 30 characters plus the null character <code>'\\0'</code> that ends a string."},
 
 /* ---------------- WEEK 8 ---------------- */
-{w:8,type:"mcq",q:"A function shows the menu and does not give back any result. What should its return type be?",
+{w:8,d:"easy",type:"mcq",q:"A function shows the menu and does not give back any result. What should its return type be?",
  o:["<code>int</code>","<code>void</code>","<code>char</code>","No return type is written"],a:1,
  e:"<code>void</code> is the data type that means nothing/empty, used when a function returns no result."},
-{w:8,type:"multi",q:"Which of these function declarations are correct? Select all that apply.",
+{w:8,d:"medium",type:"multi",q:"Which of these function declarations are correct? Select all that apply.",
  o:["<code>void showMenu();</code>","<code>int addTwo(int a, int b);</code>","<code>float average(a, b);</code>","<code>int calc(int a, b);</code>","<code>char readChoice();</code>"],a:[0,1,4],
  e:"Every parameter needs its own data type and name. <code>average(a, b)</code> has no types and <code>calc(int a, b)</code> is missing the type for b."},
-{w:8,type:"mcq",q:"What does this program print?",code:String.raw`int doubleIt(int n) {
+{w:8,d:"medium",type:"mcq",q:"What does this program print?",code:String.raw`int doubleIt(int n) {
     n = n * 2;
     return n;
 }
@@ -504,69 +696,264 @@ int main() {
 }`,
  o:["10 10","5 10","5 5","10 5"],a:1,
  e:"The value of x is <b>copied</b> into the parameter n. Changing n does not change x, so x stays 5 and y gets the returned 10."},
-{w:8,type:"mcq",q:"What happens to a function's parameters and the variables created inside it when the function finishes?",
+{w:8,d:"easy",type:"mcq",q:"What happens to a function's parameters and the variables created inside it when the function finishes?",
  o:["They keep their values for the next call","They become available in main()","They are removed from memory, unless a value is returned","They are saved to a file"],a:2,
  e:"Parameters and local variables live and die with the function. Only a returned value survives, and it's used where the function was called."},
-{w:8,type:"dropdown",
+{w:8,d:"easy",type:"dropdown",
  text:"In an activity diagram, an action is drawn as a {0}, a decision or merge as a {1}, and the start and end states as {2}.",
  blanks:[{o:["rounded rectangle","diamond","circle","parallelogram"],a:0},{o:["rounded rectangle","diamond","circle","parallelogram"],a:1},{o:["rounded rectangles","diamonds","circles","parallelograms"],a:2}],
  e:"Rounded rectangles for actions, diamonds for decisions and merges, circles for start and end."},
 
-/* ---------------- SCENARIO ---------------- */
-{w:9,type:"mcq",q:"Why is a <code>do { … } while</code> loop a good choice for the menu in <code>main()</code>?",
+/* ---------------- WEEK 9 ---------------- */
+{w:9,d:"easy",type:"mcq",q:"After <code>int *p = &amp;score;</code> runs, what does <code>p</code> hold?",
+ o:["A copy of the value in score","The memory address where score is stored","The text \"score\"","Nothing until it is printed with %p"],a:1,
+ e:"A pointer stores a memory address, not a value. <code>&amp;score</code> gives the address of score, so p now \"points to\" score."},
+{w:9,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`int stock = 10;
+int *p = &stock;
+
+*p = *p + 5;
+printf("%d", stock);`,
+ o:["10","15","An address","5"],a:1,
+ e:"<code>*p</code> means \"the value at the address in p\", which is stock itself. Changing <code>*p</code> changes stock, so 10 + 5 = 15."},
+{w:9,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`int nums[] = { 4, 8, 15, 16, 23 };
+printf("%d", *(nums + 2));`,
+ o:["6","8","15","16"],a:2,
+ e:"An array name holds the address of its first element. <code>nums + 2</code> is the address of index 2, and the <code>*</code> reads the value there: 15. It's the same as <code>nums[2]</code>."},
+{w:9,d:"hard",type:"mcq",q:"What does this program print?",code:String.raw`void addBonus(int *s) {
+    *s += 10;
+}
+
+int main() {
+    int score = 50;
+    addBonus(&score);
+    addBonus(&score);
+    printf("%d", score);
+    return 0;
+}`,
+ o:["50","60","70","Compilation error"],a:2,
+ e:"The function receives score's address, so <code>*s += 10</code> changes score itself, not a copy. It's called twice: 50 → 60 → 70. Compare this with passing a plain int, where main's variable would stay 50."},
+{w:9,d:"easy",type:"dropdown",
+ text:"If <code>fopen()</code> cannot open a file it returns {0}. When <code>fscanf()</code> reaches the end of the file it returns {1}. To write a line of text to an open file you use {2}.",
+ blanks:[{o:["NULL","0","EOF","-1"],a:0},{o:["NULL","EOF","\\n","1"],a:1},{o:["fprintf()","printf()","fscanf()","fopen()"],a:0}],
+ e:"A failed fopen gives NULL, so always check <code>if (file == NULL)</code>. fscanf returns EOF at the end of the file. fprintf works like printf but takes the file stream as its first argument."},
+{w:9,d:"hard",type:"multi",q:"<code>results.txt</code> already exists and contains 40 lines. The program runs <code>fopen(\"results.txt\", \"w\")</code>. Which statements are true? Select all that apply.",
+ o:["The existing 40 lines are erased","New lines are added after the existing 40","If the file had not existed, it would have been created","The file can only be read, not written to","The stream should be closed with fclose() when the program is finished with it"],a:[0,2,4],
+ e:"Mode \"w\" creates the file if it's missing and empties it if it exists, so the 40 lines are lost. Always close the stream with fclose() so the file isn't corrupted."},
+
+/* ---------------- WEEK 10 ---------------- */
+{w:10,d:"medium",type:"mcq",q:"Bubble sort is sorting <code>{ 6, 2, 9, 1 }</code> in ascending order. What does the array look like after the <b>first</b> full pass of the inner loop?",
+ o:["2 6 1 9","1 2 6 9","2 6 9 1","2 1 6 9"],a:0,
+ e:"Compare neighbours left to right: 6 &gt; 2 → swap (2 6 9 1); 6 &lt; 9 → no swap; 9 &gt; 1 → swap (2 6 1 9). The largest value \"bubbles\" to the end after one pass."},
+{w:10,d:"hard",type:"fill",q:"Bubble sort sorts <code>{ 4, 3, 2, 1 }</code> into ascending order. How many <b>swaps</b> does it make in total?",accept:["6","six"],
+ e:"Pass 1: 3 swaps (→ 3 2 1 4). Pass 2: 2 swaps (→ 2 1 3 4). Pass 3: 1 swap (→ 1 2 3 4). That's 3 + 2 + 1 = 6. A fully reversed array needs the most swaps."},
+{w:10,d:"medium",type:"fill",q:"What number does this code print?",code:String.raw`int marks[] = { 45, 72, 38, 90, 61, 80 };
+int count = 0;
+
+for (int i = 0; i < 6; i++) {
+    if (marks[i] >= 50 && marks[i] < 80) {
+        count++;
+    }
+}
+
+printf("%d", count);`,accept:["2","two"],
+ e:"Only 72 and 61 are at least 50 and below 80. 80 fails <code>&lt; 80</code>, and 90, 45 and 38 are outside the range."},
+{w:10,d:"medium",type:"dropdown",
+ text:"After a failed <code>fopen()</code>, the variable {0} from <code>errno.h</code> holds a number for the most recent error, and {1} turns that number into a readable message such as \"No such file or directory\".",
+ blanks:[{o:["errno","perror","EOF","NULL"],a:0},{o:["strerror(errno)","strlen(errno)","fclose(errno)","printf(errno)"],a:0}],
+ e:"errno is set automatically when an error happens. <code>strerror(errno)</code> returns the message as a string, and <code>perror()</code> prints it directly."},
+{w:10,d:"medium",type:"multi",q:"Which statements about searching an array are true? Select all that apply.",
+ o:["The array does not have to be sorted before you search it","The if statement's condition decides which values match","You must always bubble sort the array first","Searching a sorted array can be quicker"],a:[0,1,3],
+ e:"A search loops through the array and tests each value with an if condition. Sorting isn't required, but it can make some searches faster."},
+
+/* ---------------- WEEK 11 ---------------- */
+{w:11,d:"easy",type:"mcq",q:"How many values can <code>int grid[4][6];</code> hold?",
+ o:["10","24","4","6"],a:1,
+ e:"A 2D array has rows × columns values: 4 × 6 = 24."},
+{w:11,d:"medium",type:"mcq",q:"What does this code print?",code:String.raw`int m[2][3] = {
+    { 1, 2, 3 },
+    { 4, 5, 6 }
+};
+printf("%d", m[1][0] + m[0][2]);`,
+ o:["7","5","9","3"],a:0,
+ e:"The first index is the row, the second the column. <code>m[1][0]</code> is row 1, column 0 = 4. <code>m[0][2]</code> is row 0, column 2 = 3. 4 + 3 = 7."},
+{w:11,d:"medium",type:"fill",q:"What number does this code print?",code:String.raw`int box[3][3] = {
+    { 2, 0, 1 },
+    { 4, 3, 0 },
+    { 1, 5, 6 }
+};
+int total = 0;
+
+for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+        if (i == j) {
+            total += box[i][j];
+        }
+    }
+}
+printf("%d", total);`,accept:["11","eleven"],
+ e:"<code>i == j</code> only at [0][0], [1][1] and [2][2], the diagonal: 2 + 3 + 6 = 11."},
+{w:11,d:"medium",type:"mcq",q:"What does <code>power(3, 4)</code> return?",code:String.raw`int power(int base, int exp) {
+    if (exp == 0) {
+        return 1;
+    }
+    return base * power(base, exp - 1);
+}`,
+ o:["12","64","81","7"],a:2,
+ e:"power(3,4) = 3 × power(3,3) = 3 × 3 × power(3,2) … down to power(3,0) = 1. That's 3 × 3 × 3 × 3 × 1 = 81."},
+{w:11,d:"hard",type:"mcq",q:"What happens when <code>countdown(5)</code> is called?",code:String.raw`void countdown(int n) {
+    if (n == 0) {
+        return;
+    }
+    printf("%d ", n);
+    countdown(n - 2);
+}`,
+ o:["It prints 5 3 1 and stops","It prints 5 4 3 2 1","It prints 5 3 1 -1 -3 … and never reaches its base case, so it keeps calling itself until the program crashes","It prints nothing"],a:2,
+ e:"n goes 5, 3, 1, −1, −3 … and skips over 0, so <code>n == 0</code> is never true. A recursive function needs a base case it is sure to reach. <code>n &lt;= 0</code> would fix it."},
+{w:11,d:"medium",type:"dropdown",
+ text:"<code>strcmp(\"apple\", \"banana\")</code> returns {0}, <code>strcmp(\"zoo\", \"zoo\")</code> returns {1}, and <code>strcmp(\"pear\", \"peach\")</code> returns {2}.",
+ blanks:[{o:["a value less than 0","0","a value greater than 0"],a:0},{o:["a value less than 0","0","a value greater than 0"],a:1},{o:["a value less than 0","0","a value greater than 0"],a:2}],
+ e:"strcmp compares in dictionary order. \"apple\" comes before \"banana\" (&lt; 0). Identical strings give 0. \"pear\" and \"peach\" match up to \"pea\", then 'r' comes after 'c', so \"pear\" is greater (&gt; 0)."},
+{w:11,d:"hard",type:"mcq",q:"What does this code print?",code:String.raw`char word[] = "programming";
+printf("%s", strchr(word, 'g'));`,
+ o:["g","gramming","programming","ming"],a:1,
+ e:"strchr returns a pointer to the <b>first</b> 'g' (index 3). Printing from there with %s shows the rest of the string: \"gramming\"."},
+
+/* ---------------- SCENARIO A (Café) ---------------- */
+{w:12,d:"easy",type:"mcq",q:"Why is a <code>do { … } while</code> loop a good choice for the menu in <code>main()</code>?",
  o:["It is faster than a while loop","It always shows the menu at least once before checking whether to exit","It runs exactly MAX_ORDERS times","It stops automatically when the array is full"],a:1,
  e:"A do..while runs its body before checking the condition, so the menu always appears at least once."},
-{w:9,type:"fill",q:"How many orders can be added before the program prints <code>Order list full.</code>?",accept:["5","five"],
+{w:12,d:"medium",type:"fill",q:"How many orders can be added before the program prints <code>Order list full.</code>?",accept:["5","five"],
  e:"<code>orderCount &lt; MAX_ORDERS</code> allows orders at indexes 0–4, which is 5 orders. The 6th attempt prints the message."},
-{w:9,type:"dropdown",
+{w:12,d:"medium",type:"dropdown",
  text:"<code>orderTotal(0, 2)</code> returns {0} and <code>orderTotal(1, 3)</code> returns {1}.",
  blanks:[{o:["900.00","810.00","1755.00","1950.00"],a:0},{o:["900.00","810.00","1755.00","1950.00"],a:2}],
  e:"Tea × 2 = 450 × 2 = 900 with no discount (fewer than 3). Coffee × 3 = 650 × 3 = 1950, then 10% off: 1950 × 0.9 = 1755."},
-{w:9,type:"fill",q:"The program reads the item number into a <code>short</code>. Which placeholder does it use in <code>scanf</code>?",accept:["%hd","hd"],
+{w:12,d:"easy",type:"fill",q:"The program reads the item number into a <code>short</code>. Which placeholder does it use in <code>scanf</code>?",accept:["%hd","hd"],
  e:"<code>%hd</code> captures short values. Both orderItem and orderQty are short arrays."},
-{w:9,type:"dropdown",
+{w:12,d:"easy",type:"dropdown",match:true,
  text:"Match each name to its data type: <code>itemPrices</code> is {0}, <code>itemNames</code> is {1}, <code>orderQty</code> is {2}, and <code>choice</code> is {3}.",
  blanks:[{o:["an array of float","an array of strings (char[][12])","an array of short","an int"],a:0},
          {o:["an array of float","an array of strings (char[][12])","an array of short","an int"],a:1},
          {o:["an array of float","an array of strings (char[][12])","an array of short","an int"],a:2},
          {o:["an array of float","an array of strings (char[][12])","an array of short","an int"],a:3}],
  e:"The declarations at the top of the program give each type. <code>choice</code> is the only plain int."},
-{w:9,type:"mcq",q:"The user types <code>7</code> at the menu. What happens?",
+{w:12,d:"medium",type:"mcq",q:"The user types <code>7</code> at the menu. What happens?",
  o:["The program ends","\"Invalid choice.\" is printed and the menu is shown again","\"Goodbye.\" is printed","The program adds a new order"],a:1,
  e:"7 matches no case, so <code>default</code> runs. 7 is not OPT_EXIT (0), so the do..while repeats and the menu appears again."},
-{w:9,type:"multi",q:"Which statements about <code>orderTotal</code> are true? Select all that apply.",
+{w:12,d:"medium",type:"multi",q:"Which statements about <code>orderTotal</code> are true? Select all that apply.",
  o:["It returns a float","Its parameters receive copies of the values passed in","It applies the discount when qty is 3 or more","It changes the values stored in orderQty","It is declared with return type void"],a:[0,1,2],
  e:"It returns a float, works on copies of the arguments, and discounts when <code>qty &gt;= 3</code>. It never writes to orderQty, and only showMenu is void."},
-{w:9,type:"mcq",q:"Right after the program starts, the user adds one order: item 1, quantity 4. Where are those two values stored?",
+{w:12,d:"medium",type:"mcq",q:"Right after the program starts, the user adds one order: item 1, quantity 4. Where are those two values stored?",
  o:["orderItem[1] and orderQty[4]","orderItem[0] and orderQty[0]","orderItem[1] and orderQty[1]","itemPrices[1] and orderQty[0]"],a:1,
  e:"orderCount starts at 0, so the first order goes in index 0 of both parallel arrays. It is then incremented to 1 for the next order."},
-{w:9,type:"order",q:"Put the parts of this program in the order they appear, from top to bottom.",
+{w:12,d:"easy",type:"order",q:"Put the parts of this program in the order they appear, from top to bottom.",
  o:["#include directive","#define constants","Global arrays and variables","Function prototypes (declarations)","main() function","Function definitions (showMenu, orderTotal)"],
  e:"Libraries, constants, global data, prototypes, then main(), then the full function bodies below it."},
-{w:9,type:"mcq",q:"When adding an order, the item number should be 0–2. Which values test this boundary properly?",
+{w:12,d:"medium",type:"mcq",q:"When adding an order, the item number should be 0–2. Which values test this boundary properly?",
  o:["0, 1, 2","−1, 0, 2, 3","1, 2, 3","0, 2, 5, 10"],a:1,
  e:"Test just outside and just inside each edge: −1 and 0 at the bottom, 2 and 3 at the top. The program doesn't check the item number, so −1 or 3 would read outside the itemPrices array."},
-{w:9,type:"mcq",q:"Two orders have been added: item 0 with quantity 2, then item 2 with quantity 3. What is the output when the user chooses <b>2. Show orders</b>?",
+{w:12,d:"hard",type:"mcq",q:"Two orders have been added: item 0 with quantity 2, then item 2 with quantity 3. What is the output when the user chooses <b>2. Show orders</b>?",
  o:["Tea x2 = 900.00<br>Muffin x3 = 810.00","Tea x2 = 900.00<br>Muffin x3 = 900.00","Coffee x2 = 1300.00<br>Muffin x3 = 810.00","Tea x2 = 810.00<br>Muffin x3 = 900.00"],a:0,
- e:"Tea × 2 = 900.00 with no discount. Muffin × 3 = 300 × 3 = 900, then 10% off = 810.00."}
+ e:"Tea × 2 = 900.00 with no discount. Muffin × 3 = 300 × 3 = 900, then 10% off = 810.00."},
+
+/* ---------------- SCENARIO B (Bus seats) ---------------- */
+{w:13,d:"medium",type:"mcq",q:"What is the first line the program prints?",
+ o:["Free: 5, Taken: 7","Free: 7, Taken: 5","Free: 4, Taken: 8","Free: 6, Taken: 6"],a:0,
+ e:"Count the 1s row by row: row 0 has 3, row 1 has 1, row 2 has 3, so 7 taken. 12 seats − 7 = 5 free."},
+{w:13,d:"hard",type:"mcq",q:"In <code>countSeats</code>, why is it written <code>(*takenCount)++</code> with brackets instead of <code>*takenCount++</code>?",
+ o:["The brackets are only for readability and change nothing","Without brackets, ++ would move the pointer to the next address instead of adding 1 to the value it points to","Without brackets the code adds 2 instead of 1","Brackets are required whenever a function has more than one pointer parameter"],a:1,
+ e:"++ is applied before * here, so <code>*takenCount++</code> would increase the address stored in the pointer. <code>(*takenCount)++</code> first follows the pointer to takenSeats in main, then adds 1 to that value."},
+{w:13,d:"medium",type:"multi",q:"Which of these lines appear in the program's output? Select all that apply.",
+ o:["Booked 1-1","Seat 0-2 unavailable","Booked 0-2","First free: row 0, col 1","First free: row 1, col 1"],a:[0,1,3],
+ e:"Seat [1][1] is 0, so it gets booked. Seat [0][2] is 1, so bookSeat returns 0 and <code>!0</code> is true. Scanning row by row, the first 0 is at [0][1]. [1][1] was just booked, so it's no longer free."},
+{w:13,d:"hard",type:"dropdown",
+ text:"<code>bookSeat(seats, 2, 4)</code> returns {0} because {1}. If the program later calls <code>bookSeat(seats, 2, 3)</code>, it returns {2}.",
+ blanks:[{o:["0","1"],a:0},{o:["col >= COLS, so the seat is outside the map","seat [2][4] is already taken","row 2 is the last row","bookSeat only returns 1 for row 0"],a:0},{o:["0","1"],a:1}],
+ e:"Columns go from 0 to 3, so col 4 fails the range check before the array is touched. Seat [2][3] is 0 (free), so it gets booked and 1 is returned."},
+{w:13,d:"medium",type:"mcq",q:"<code>bookSeat</code> changes <code>seats</code> in <code>main()</code> without returning the array. Why does that work?",
+ o:["Because seats is a global variable","Because an array is passed as the address of its first element, so the function works on the original seats","Because bookSeat returns 1","Because the array is copied back to main when the function ends"],a:1,
+ e:"An array name is a pointer to where the array starts, so the function writes straight into main's array. A plain int would be copied instead."},
+{w:13,d:"hard",type:"fill",q:"Write exactly what the last line of output shows (the sorted fares).",accept:["520 450 300 300 275"],
+ e:"sortFares swaps when <code>fares[j] &lt; fares[j + 1]</code>, so the larger value moves left: highest to lowest. <code>%.0f </code> prints each fare with no decimals and a space after it."},
+{w:13,d:"medium",type:"mcq",q:"Which single change makes <code>sortFares</code> sort from <b>lowest to highest</b> instead?",
+ o:["Change <code>i &lt; n - 1</code> to <code>i &lt; n</code>","Change <code>fares[j] &lt; fares[j + 1]</code> to <code>fares[j] &gt; fares[j + 1]</code>","Change <code>float temp</code> to <code>int temp</code>","Start j at 1 instead of 0"],a:1,
+ e:"The comparison decides which value moves right. Swapping when the left value is bigger pushes the biggest values to the end: ascending order. Changing temp to int would cut off decimals."},
+{w:13,d:"hard",type:"fill",q:"With n = 5, how many times does <code>sortFares</code> run the comparison <code>if (fares[j] &lt; fares[j + 1])</code>?",accept:["10","ten"],
+ e:"The inner loop runs n − 1 − i times: 4 + 3 + 2 + 1 = 10 comparisons, however many swaps actually happen."},
+{w:13,d:"medium",type:"dropdown",match:true,
+ text:"Match each piece of code to its meaning: <code>int *row</code> {0}; <code>*row = i;</code> {1}; <code>&amp;r</code> {2}; <code>seats[i][j]</code> {3}.",
+ blanks:[{o:["declares a pointer to an int","stores i in the variable the pointer points to","the address of the variable r","the value in row i, column j"],a:0},
+         {o:["declares a pointer to an int","stores i in the variable the pointer points to","the address of the variable r","the value in row i, column j"],a:1},
+         {o:["declares a pointer to an int","stores i in the variable the pointer points to","the address of the variable r","the value in row i, column j"],a:2},
+         {o:["declares a pointer to an int","stores i in the variable the pointer points to","the address of the variable r","the value in row i, column j"],a:3}],
+ e:"In a declaration, * makes a pointer. In a statement, * follows the pointer to the variable it points to. &amp; gives a variable's address, and two indexes pick a row and then a column."},
+{w:13,d:"medium",type:"fill",q:"After the two <code>bookSeat</code> calls in <code>main()</code>, the program calls <code>countSeats</code> again. How many free seats does it report now?",accept:["4","four"],
+ e:"Only bookSeat(1, 1) succeeded, so one more seat is taken: 5 − 1 = 4 free. The failed booking of [0][2] changed nothing."},
+{w:13,d:"hard",type:"mcq",q:"If every seat were taken, what would happen at the <code>findFirstFree</code> step in <code>main()</code>?",
+ o:["It prints \"First free: row 0, col 0\"","It returns 0, so nothing is printed for that step","The program crashes because r and c are empty","It loops forever looking for a free seat"],a:1,
+ e:"Both loops finish without finding a 0, so the function reaches <code>return 0;</code>. The if in main is false, so the printf that uses r and c never runs."},
+
+/* ---------------- SCENARIO C (Book log) ---------------- */
+{w:14,d:"medium",type:"fill",q:"What number does the line <code>Total pages: …</code> show?",accept:["1345"],
+ e:"totalPages(4) adds every element from index 4 down to 0: 300 + 95 + 450 + 180 + 320 = 1345."},
+{w:14,d:"hard",type:"order",q:"<code>main()</code> calls <code>totalPages(bookCount - 1)</code>. Put the calls in the order they <b>start</b>.",
+ o:["totalPages(4)","totalPages(3)","totalPages(2)","totalPages(1)","totalPages(0)","totalPages(-1)"],
+ e:"bookCount is 5, so the first call is totalPages(4). Each call makes the next one with index − 1, until totalPages(−1) hits the base case and returns 0. The additions then happen on the way back up."},
+{w:14,d:"hard",type:"mcq",q:"What would happen if the <code>if (index &lt; 0)</code> check were removed from <code>totalPages</code>?",
+ o:["It would return 0 straight away","It would add one extra book","It would keep calling itself with −1, −2, −3 … reading outside the array, until the program crashes","It would only add the first book"],a:2,
+ e:"The base case is what stops recursion. Without it, the function calls itself forever with smaller and smaller indexes."},
+{w:14,d:"hard",type:"mcq",q:"What number does the line <code>Titles with \"the\": …</code> show?",
+ o:["1","2","3","4"],a:1,
+ e:"strstr is case-sensitive and finds \"the\" anywhere in the text. \"Into the Woods\" matches, and so does \"Gather the Stars\" (inside \"Ga<b>the</b>r\" too). \"The Silent River\" and \"Theory of Rain\" only have a capital \"The\", so they don't match. That makes 2."},
+{w:14,d:"medium",type:"multi",q:"Which titles end up in <code>long.csv</code>? Select all that apply.",
+ o:["The Silent River","Into the Woods","Gather the Stars","Moonlight Notes","Theory of Rain"],a:[0,2,4],
+ e:"saveLong writes books with <code>pages[i] &gt;= 300</code>: 320, 450 and exactly 300. The 300-page book counts because of the =."},
+{w:14,d:"medium",type:"dropdown",
+ text:"Opening a file with mode <code>\"r\"</code> {0}. Opening it with mode <code>\"w\"</code> {1}.",
+ blanks:[{o:["opens an existing file for reading, and fails if it doesn't exist","creates the file or empties it, ready for writing"],a:0},{o:["opens an existing file for reading, and fails if it doesn't exist","creates the file or empties it, ready for writing"],a:1}],
+ e:"\"r\" needs the file to exist and returns NULL if it doesn't. \"w\" always gives an empty file to write into."},
+{w:14,d:"medium",type:"mcq",q:"Suppose <code>books.csv</code> is missing. What happens?",
+ o:["The program prints \"Books: 0\" and carries on","loadBooks prints an error message built with strerror(errno) and returns 0, so main returns 1 and nothing else is printed","fopen creates an empty books.csv","The program crashes at fscanf"],a:1,
+ e:"fopen with \"r\" returns NULL, so the error branch runs and returns 0. <code>!0</code> is true in main, so main returns 1 straight away."},
+{w:14,d:"hard",type:"mcq",q:"Why does the loop in <code>loadBooks</code> stop when <code>result != 2</code>?",
+ o:["fscanf returns how many values it read; 2 means both the pages and the title were read, so anything else means the end of the file or a bad line","2 is the number of books per line","fscanf returns 2 when it reaches the end of the file","It stops after reading 2 books"],a:0,
+ e:"The format has two placeholders, %d and %[^\\n]. A full line gives 2. At the end of the file fscanf returns EOF, and a broken line gives less than 2."},
+{w:14,d:"medium",type:"mcq",q:"Why does the loop also check <code>bookCount &lt; MAX_BOOKS</code>?",
+ o:["To make the file load faster","To stop the program writing past the end of the titles and pages arrays if the file has more than 10 lines","Because fscanf can only be called 10 times","To count the lines in the file"],a:1,
+ e:"Both arrays only have room for 10 books. Without the check, an 11th line would be written outside the arrays."},
+{w:14,d:"hard",type:"dropdown",
+ text:"<code>strcmp(\"Rain\", \"River\")</code> returns {0}. <code>strchr(\"Moonlight\", 'z')</code> returns {1}. Printing <code>strstr(\"Gather the Stars\", \"the\")</code> with %s shows {2}.",
+ blanks:[{o:["a value less than 0","0","a value greater than 0"],a:0},{o:["NULL","0","'z'"],a:0},{o:["\"ther the Stars\"","\"the Stars\"","\"the\"","\"Gather\""],a:0}],
+ e:"'a' comes before 'i', so \"Rain\" is less than \"River\". There is no 'z' in \"Moonlight\", so strchr gives NULL. strstr points at the <b>first</b> \"the\", which is inside \"Gather\", so printing from there shows \"ther the Stars\"."}
 ];
+
 Q.forEach(q=>{ if(q.type==="order") q.steps=q.o.length; });
 const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 const LETTERS = "ABCDEFGH";
-const STORE_KEY = "itp-quiz-w1-8-v1";
-let state = {answers:{}, submitted:false, onlyWrong:false};
+const STORE_KEY = "itp-quiz-w1-11-v2";
+const DIFFS = ["easy","medium","hard"];
+const DIFF_NAME = {easy:"Easy",medium:"Medium",hard:"Hard"};
+let state = {answers:{}, submitted:false};
+let view = {filter:"all", onlyWrong:false};
 const $ = s => document.querySelector(s);
 const hex = n => "0x" + n.toString(16).toUpperCase().padStart(2,"0");
-const typeLabel = {mcq:"Multiple choice",multi:"Multiple answer",fill:"Fill in the blank",dropdown:"Dropdown",order:"Dropdown · order"};
+const typeLabel = {mcq:"Multiple choice",multi:"Multiple answer",fill:"Fill in the blank",dropdown:"Dropdown",order:"Ordering"};
 
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(s&&s.answers)state.answers=s.answers;}catch(e){}}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify({answers:state.answers}));}catch(e){}}
 
 function norm(s){
-  s=String(s||"").trim().toLowerCase().replace(/\s+/g,"").replace(/^0x/,"").replace(/[₂₁₀]|\(2\)|\(10\)$/g,"");
+  s=String(s||"").trim().toLowerCase().replace(/\s+/g,"").replace(/^0x/,"");
   if(/^\d+$/.test(s)) s=s.replace(/^0+(?=\d)/,"");
   return s;
+}
+
+function scenarioHtml(w){
+  const S=SCENARIOS[w]; if(!S) return "";
+  return `<div class="scenario"><p>${S.intro}</p>`
+    + (S.file ? `<span class="label">books.csv</span><pre class="block">${esc(S.file)}</pre><span class="label">Program</span>` : "")
+    + `<pre class="block tall" aria-label="Scenario code">${esc(S.code)}</pre></div>`;
 }
 
 function build(){
@@ -574,18 +961,19 @@ function build(){
   let n=0;
   Object.keys(WEEKS).map(Number).forEach(w=>{
     const sec=document.createElement("section"); sec.className="week"; sec.id="week-"+w;
-    sec.innerHTML=`<div class="week-head"><span class="eyebrow">${SECTION_LABEL(w)}</span><h2>${WEEKS[w]}</h2></div>`
-      + (w===9 ? `<div class="scenario"><p>${SCENARIO_INTRO}</p><pre class="block tall" aria-label="Scenario code">${esc(SCENARIO_CODE)}</pre></div>` : "");
+    const lvl = SCENARIOS[w] ? ` <span class="diff ${SCENARIOS[w].level.toLowerCase()}">${SCENARIOS[w].level} scenario</span>` : "";
+    sec.innerHTML=`<div class="week-head"><span class="eyebrow">${SECTION_LABEL(w)}</span><h2>${WEEKS[w]}</h2>${lvl}</div>` + scenarioHtml(w);
     Q.forEach((q,i)=>{ if(q.w!==w) return; n++; q.n=n; q.i=i; sec.appendChild(card(q)); });
     main.appendChild(sec);
   });
+  applyView();
 }
 
 function card(q){
   const el=document.createElement("article"); el.className="q"; el.id="q"+q.n; el.dataset.i=q.i;
   const pts = (q.type==="dropdown") ? `${q.blanks.length} blanks` : (q.type==="order" ? `${q.steps} steps` : "1 point");
-  let html=`<div class="qmeta"><span class="qnum">Q${q.n}</span><span class="qhex">${hex(q.n)}</span><span class="qtype">${typeLabel[q.type]}</span><span>${pts}</span><span class="verdict" hidden></span></div>`;
-  if(q.pre) html+=`<pre class="block">${q.pre}</pre>`;
+  const tl = q.match ? "Matching" : typeLabel[q.type];
+  let html=`<div class="qmeta"><span class="qnum">Q${q.n}</span><span class="qhex">${hex(q.n)}</span><span class="diff ${q.d}">${DIFF_NAME[q.d]}</span><span class="qtype">${tl}</span><span>${pts}</span><span class="verdict" hidden></span></div>`;
   const codeBlock = q.code ? `<pre class="block">${esc(q.code)}</pre>` : "";
   const name="q"+q.i;
   const saved=state.answers[q.i];
@@ -598,7 +986,7 @@ function card(q){
     });
     html+=`</div>`;
   } else if(q.type==="fill"){
-    html+=`<p class="prompt">${q.q}</p>${codeBlock}<div class="fillin"><input class="text" type="text" id="${name}-t" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="${saved?String(saved).replace(/"/g,"&quot;"):""}"></div>`;
+    html+=`<p class="prompt">${q.q}</p>${codeBlock}<div class="fillin"><input class="text" type="text" id="${name}-t" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="${saved?String(saved).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"):""}"></div>`;
   } else if(q.type==="dropdown"){
     const vals=Array.isArray(saved)?saved:[];
     const txt=q.text.replace(/\{(\d+)\}/g,(m,b)=>{
@@ -619,7 +1007,7 @@ function card(q){
   bind(el,q);
   return el;
 }
-function shuffledIdx(q){ if(!q._sh){ const n=q.o.length; q._sh=q.o.map((_,k)=>k).sort((x,y)=>((x*7+3)%n)-((y*7+3)%n)); } return q._sh; }
+function shuffledIdx(q){ if(!q._sh){ const n=q.o.length; const m = n%7===0 ? 3 : 7; q._sh=q.o.map((_,k)=>k).sort((x,y)=>((x*m+3)%n)-((y*m+3)%n)); } return q._sh; }
 
 function bind(el,q){
   el.addEventListener("change",e=>{
@@ -628,14 +1016,35 @@ function bind(el,q){
     if(q.type==="mcq"){ state.answers[q.i]=+t.value; el.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("picked",l.querySelector("input").checked)); }
     else if(q.type==="multi"){ state.answers[q.i]=[...el.querySelectorAll("input:checked")].map(x=>+x.value); el.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("picked",l.querySelector("input").checked)); }
     else if(q.type==="dropdown"||q.type==="order"){
-      const arr=[...el.querySelectorAll("select")].map(s=>s.value===""?null:+s.value);
-      state.answers[q.i]=arr;
+      state.answers[q.i]=[...el.querySelectorAll("select")].map(s=>s.value===""?null:+s.value);
     }
     save(); progress();
   });
   if(q.type==="fill"){
     el.querySelector("input.text").addEventListener("input",e=>{ if(state.submitted) return; state.answers[q.i]=e.target.value; save(); progress(); });
   }
+}
+
+/* difficulty filter + "only wrong" */
+function applyView(){
+  Q.forEach(q=>{
+    const el=document.getElementById("q"+q.n); if(!el) return;
+    el.hidden = (view.filter!=="all" && q.d!==view.filter) || (view.onlyWrong && q._g===1);
+  });
+  document.querySelectorAll("section.week").forEach(sec=>{
+    sec.hidden = !sec.querySelector(".q:not([hidden])");
+  });
+}
+function initFilter(){
+  const counts={all:Q.length}; DIFFS.forEach(d=>counts[d]=Q.filter(q=>q.d===d).length);
+  document.querySelectorAll(".chip .c").forEach(s=>s.textContent=counts[s.dataset.c]);
+  document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    view.filter=b.dataset.f;
+    document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    applyView();
+  }));
+  $("#qCount").textContent=Q.length;
+  $("#qBits").textContent=Q.length.toString(2).padStart(8,"0").replace(/(\d{4})(\d{4})/,"$1 $2");
 }
 
 function isAnswered(q){
@@ -653,7 +1062,6 @@ function progress(){
   return c;
 }
 
-/* score per question: 0..1 */
 function grade(q){
   const a=state.answers[q.i];
   if(q.type==="mcq") return a===q.a?1:0;
@@ -662,20 +1070,21 @@ function grade(q){
   if(q.type==="dropdown"){ const arr=Array.isArray(a)?a:[]; return q.blanks.filter((b,k)=>arr[k]===b.a).length/q.blanks.length; }
   if(q.type==="order"){ const arr=Array.isArray(a)?a:[]; let c=0; for(let s=0;s<q.steps;s++) if(arr[s]===s) c++; return c/q.steps; }
 }
-
 function correctText(q){
   if(q.type==="mcq") return q.o[q.a];
   if(q.type==="multi") return q.a.map(k=>q.o[k]).join(", ");
-  if(q.type==="fill") return `<code>${q.accept[0]}</code>`;
+  if(q.type==="fill") return `<code>${esc(q.accept[0])}</code>`;
   if(q.type==="dropdown") return q.blanks.map(b=>`<b>${b.o[b.a]}</b>`).join(" · ");
   if(q.type==="order") return q.o.map((o,k)=>`${k+1}. ${o}`).join(" → ");
 }
+function fmt(x){ return Number.isInteger(x)?String(x):x.toFixed(2).replace(/0$/,""); }
 
 function submit(){
   state.submitted=true; $("#confirm").hidden=true;
-  let total=0; const wk={}; Object.keys(WEEKS).forEach(k=>wk[k]=[0,0]);
+  let total=0; const wk={}, dk={};
+  Object.keys(WEEKS).forEach(k=>wk[k]=[0,0]); DIFFS.forEach(d=>dk[d]=[0,0]);
   Q.forEach(q=>{
-    const g=grade(q); q._g=g; total+=g; wk[q.w][0]+=g; wk[q.w][1]+=1;
+    const g=grade(q); q._g=g; total+=g; wk[q.w][0]+=g; wk[q.w][1]+=1; dk[q.d][0]+=g; dk[q.d][1]+=1;
     const el=$("#q"+q.n); el.classList.add("locked");
     el.classList.remove("correct","wrong","partial");
     el.classList.add(g===1?"correct":g===0?"wrong":"partial");
@@ -689,7 +1098,7 @@ function submit(){
       el.querySelectorAll("label.opt").forEach((l,k)=>{
         const picked=l.querySelector("input").checked; const isR=right.includes(k);
         const m=l.querySelector(".mark");
-        if(isR){ l.classList.add("is-right"); m.textContent = picked?"✓ your answer":"✓ correct answer"; m.className="mark ans-ok"; m.style.color="var(--ok)"; }
+        if(isR){ l.classList.add("is-right"); m.textContent = picked?"✓ your answer":"✓ correct answer"; m.style.color="var(--ok)"; }
         else if(picked){ l.classList.add("is-wrong"); m.textContent="✗ your answer"; m.style.color="var(--bad)"; }
       });
     } else if(q.type==="fill"){
@@ -707,23 +1116,26 @@ function submit(){
   r.innerHTML=`
     <div class="eyebrow">Your result</div>
     <div class="score"><span class="big">${fmt(total)}</span><span class="of">/ ${Q.length}</span><span class="pct">${pct}%</span></div>
-    <div class="weeks">${Object.keys(WEEKS).map(Number).map(w=>`<div class="wk"><span>${SECTION_LABEL(w)} · ${WEEKS[w]}</span><b>${fmt(wk[w][0])} / ${wk[w][1]}</b></div>`).join("")}</div>
+    <h3>By difficulty</h3>
+    <div class="weeks">${DIFFS.map(d=>`<div class="wk"><span><span class="diff ${d}">${DIFF_NAME[d]}</span></span><b>${fmt(dk[d][0])} / ${dk[d][1]}</b></div>`).join("")}</div>
+    <h3>By section</h3>
+    <div class="weeks">${Object.keys(WEEKS).map(Number).map(w=>`<div class="wk"><span>${SECTION_LABEL(w)} · ${WEEKS[w].replace(/^Scenario [ABC]: /,"")}</span><b>${fmt(wk[w][0])} / ${wk[w][1]}</b></div>`).join("")}</div>
     <div class="row">
       <button type="button" id="retry">Try again</button>
       <label class="toggle"><input type="checkbox" id="onlyWrong"> Show only the ${wrongCount} question${wrongCount===1?"":"s"} to review</label>
     </div>`;
   $("#retry").onclick=reset;
-  $("#onlyWrong").onchange=e=>{ Q.forEach(q=>{ $("#q"+q.n).hidden = e.target.checked && q._g===1; }); };
+  $("#onlyWrong").onchange=e=>{ view.onlyWrong=e.target.checked; applyView(); };
   refreshAiButtons(); updateAiNote();
   $("#submitBtn").disabled=true; $("#submitBtn").textContent="Submitted";
   progress();
-  recordCompletion();
+  recordCompletion(total);
   r.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
 }
-function fmt(x){ return Number.isInteger(x)?String(x):x.toFixed(2).replace(/0$/,""); }
 
 function reset(){
-  state={answers:{},submitted:false};
+  state={answers:{},submitted:false}; view.onlyWrong=false;
+  Q.forEach(q=>{ delete q._g; });
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
   $("#results").hidden=true; $("#submitBtn").disabled=false; $("#submitBtn").textContent="Submit answers";
   build(); progress(); updateAiNote(); window.scrollTo({top:0});
@@ -737,62 +1149,14 @@ $("#submitBtn").onclick=()=>{
   } else submit();
 };
 $("#confirmYes").onclick=submit;
-$("#confirmNo").onclick=()=>{ $("#confirm").hidden=true; const first=Q.find(q=>!isAnswered(q)); if(first) $("#q"+first.n).scrollIntoView({block:"center"}); };
+$("#confirmNo").onclick=()=>{
+  $("#confirm").hidden=true;
+  const first=Q.find(q=>!isAnswered(q));
+  if(first){ const el=$("#q"+first.n); if(el.hidden){ view.filter="all"; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f==="all"))); applyView(); } el.scrollIntoView({block:"center"}); }
+};
 
-/* ---------- shared "people who took this" counter (CounterAPI) ---------- */
-const COUNTER_URL = "https://api.counterapi.dev/v2/chandula-navods-team-6066/counter-2";
-// Anyone can read this key in the page source. If your counter is set to public in CounterAPI, set this to "".
-const COUNTER_KEY = "ut_tyJqQcJYj0blnEt5TWmcJYg84OeyNfbxgeMiiLi8";
-const COUNTED_KEY = "cs-quiz-w1-4-counted";
-const counter = {value:null, ok:false};
-function counterHeaders(){ return COUNTER_KEY ? {Authorization:"Bearer "+COUNTER_KEY} : {}; }
-function readCount(j){
-  const d = (j && typeof j==="object" && j.data && typeof j.data==="object") ? j.data : (j||{});
-  if (typeof d.count==="number") return d.count;
-  if (typeof d.value==="number") return d.value;
-  if (typeof d.up_count==="number") return d.up_count - (Number(d.down_count)||0);
-  return null;
-}
-function alreadyCounted(){ try{ return localStorage.getItem(COUNTED_KEY)==="1"; }catch(e){ return false; } }
-function renderCount(note){
-  $("#takenNum").textContent = counter.value===null ? "–" : counter.value;
-  $("#takenLabel").textContent = counter.value===1 ? "attempt at this quiz so far" : "attempts at this quiz so far";
-  if(note!==undefined){ $("#takenNote").textContent=note; return; }
-  if(!counter.ok){ $("#takenNote").textContent="Loading the count…"; return; }
-  $("#takenNote").textContent = counter.justCounted ? "Your attempt was counted. Every submit, including retakes, adds one."
-    : (counter.value ? "Every submit, including retakes, adds one to the count." : "No attempts yet. Be the first to submit.");
-}
-/* Counters are public by default, so try without the key first (a header forces a CORS preflight). */
-async function counterFetch(path){
-  const url = COUNTER_URL + path;
-  let r;
-  try { r = await fetch(url, {cache:"no-store"}); }
-  catch(e){ console.warn("[counter] request failed without key", e); r = null; }
-  if ((!r || r.status===401 || r.status===403) && COUNTER_KEY){
-    r = await fetch(url, {headers:counterHeaders(), cache:"no-store"});
-  }
-  if (!r || !r.ok) throw new Error("HTTP " + (r ? r.status : "network"));
-  const j = await r.json();
-  const v = readCount(j);
-  if (v===null) { console.warn("[counter] unexpected response", j); throw new Error("shape"); }
-  return v;
-}
-async function initCounter(){
-  if (COUNTER_URL.includes("YOUR-NEW-COUNTER")) { $("#taken").hidden = true; return; }
-  try{ counter.value = await counterFetch(""); counter.ok=true; renderCount(); }
-  catch(e){ console.warn("[counter] load failed:", e.message); renderCount("The count couldn't be loaded right now."); }
-}
-async function recordCompletion(){
-  if (COUNTER_URL.includes("YOUR-NEW-COUNTER")) return;
-  counter.justCounted=false;
-  try{
-    const v = await counterFetch("/up");
-    counter.value = v; counter.ok=true; counter.justCounted=true; renderCount();
-  }catch(e){ console.warn("[counter] up failed:", e.message); renderCount("Your result couldn't be added to the count. Check your connection."); }
-}
-
-const COURSE_NAME = "MOD003212 Introduction to Programming (C)";
 /* ---------- AI help ---------- */
+const COURSE_NAME = "MOD003212 Introduction to Programming (C)";
 const AI_PROVIDERS = {
   chatgpt:    {name:"ChatGPT",    url:p=>"https://chatgpt.com/?q="+encodeURIComponent(p), prefill:true},
   claude:     {name:"Claude",     url:p=>"https://claude.ai/new?q="+encodeURIComponent(p), prefill:true},
@@ -803,6 +1167,7 @@ const AI_PROVIDERS = {
 const AI_KEY = "quiz-ai-provider";
 let aiChoice = "chatgpt";
 try { const v = localStorage.getItem(AI_KEY); if (v && AI_PROVIDERS[v]) aiChoice = v; } catch(e){}
+const SCOPE_LINE = "Keep it short and beginner-friendly. Only use concepts from an introductory C course (variables, selection, loops, arrays, strings, functions, pointers, files, sorting, 2D arrays and recursion).";
 
 function toText(html){
   const d = document.createElement("div");
@@ -825,15 +1190,19 @@ function correctPlain(q){
   if (q.type==="order") return q.o.map((o,k)=>`${k+1}. ${toText(o)}`).join("; ");
 }
 function buildPrompt(q){
-  const kind = {mcq:"Multiple choice (one correct answer)", multi:"Multiple answer (select ALL that apply)", fill:"Fill in the blank", dropdown:"Fill in the blanks (choose from options)", order:"Put the items in the correct order"}[q.type];
+  const kind = {mcq:"Multiple choice (one correct answer)", multi:"Multiple answer (select ALL that apply)", fill:"Fill in the blank", dropdown:q.match?"Matching (choose from options)":"Fill in the blanks (choose from options)", order:"Put the items in the correct order"}[q.type];
+  const S = SCENARIOS[q.w];
+  const hasCode = q.code || S;
   const L = [];
-  L.push(`I'm revising for my ${typeof COURSE_NAME!=="undefined"?COURSE_NAME:"course"} test. Please help me with this practice question.`);
+  L.push(`I'm revising for my ${COURSE_NAME} test. Please help me with this practice question.`);
   L.push("");
   L.push(`Topic: ${SECTION_LABEL(q.w)} – ${WEEKS[q.w]}`);
+  L.push(`Difficulty: ${DIFF_NAME[q.d]}`);
   L.push(`Question type: ${kind}`);
-  if (q.w===9 && typeof SCENARIO_CODE!=="undefined") {
-    L.push(""); L.push("Scenario: " + toText(SCENARIO_INTRO));
-    L.push("Scenario code:"); L.push("```c"); L.push(SCENARIO_CODE); L.push("```");
+  if (S) {
+    L.push(""); L.push("Scenario: " + toText(S.intro));
+    if (S.file) { L.push("books.csv:"); L.push(S.file); }
+    L.push("Scenario code:"); L.push("```c"); L.push(S.code); L.push("```");
   }
   L.push("");
   if (q.type==="dropdown") {
@@ -841,17 +1210,9 @@ function buildPrompt(q){
     q.blanks.forEach((b,k)=>L.push(`Options for Blank ${k+1}: ${b.o.map(toText).join(" | ")}`));
   } else {
     L.push("Question: " + toText(q.q));
-    if (q.pre) { L.push("Given:"); L.push(toText(q.pre)); }
     if (q.code) { L.push("```c"); L.push(q.code); L.push("```"); }
     if (q.type==="mcq"||q.type==="multi") { L.push("Options:"); q.o.forEach((o,k)=>L.push(`${LETTERS[k]}) ${toText(o)}`)); }
     if (q.type==="order") { L.push("Items to order (currently shuffled):"); shuffledIdx(q).forEach(k=>L.push(`- ${toText(q.o[k])}`)); }
-  }
-  if (state.submitted) {
-    const mine = answerText(q, state.answers[q.i]);
-    L.push("");
-    L.push(`My answer: ${mine || "(I didn't answer)"}`);
-    L.push(`Correct answer: ${correctPlain(q)}`);
-    L.push(q._g===1 ? "I got this right. Please check my understanding is solid." : "I got this wrong. Please focus on where my thinking went wrong.");
   }
   if (!state.submitted) {
     L.push("");
@@ -859,26 +1220,27 @@ function buildPrompt(q){
     L.push("");
     L.push("Please organise your reply like this:");
     L.push("1. Key concept – explain the C concept this question tests in 2–3 simple sentences.");
-    L.push(q.code || q.w===9 ? "2. Hint – tell me which line or step of the code to focus on, without working out the final result." : "2. Hint – one nudge in the right direction, without solving it.");
+    L.push(hasCode ? "2. Hint – tell me which line or step of the code to focus on, without working out the final result." : "2. Hint – one nudge in the right direction, without solving it.");
     L.push("3. Similar example – a different small example of the same idea (with different values), fully worked out.");
     L.push("4. Check yourself – one question I should ask myself before choosing my answer.");
-    L.push("");
-    L.push("Keep it short and beginner-friendly. Only use concepts from an introductory C course (variables, selection, loops, arrays, strings and functions).");
+    L.push(""); L.push(SCOPE_LINE);
     return L.join("\n");
   }
+  const mine = answerText(q, state.answers[q.i]);
+  L.push("");
+  L.push(`My answer: ${mine || "(I didn't answer)"}`);
+  L.push(`Correct answer: ${correctPlain(q)}`);
+  L.push(q._g===1 ? "I got this right. Please check my understanding is solid." : "I got this wrong. Please focus on where my thinking went wrong.");
   L.push("");
   L.push("Please organise your answer like this:");
   L.push("1. Key concept – explain the C concept this question tests in 2–3 simple sentences.");
-  L.push(q.code || q.w===9 ? "2. Step-by-step working – trace the code line by line, showing the value of each variable as it changes." : "2. Step-by-step working – reason through the question one step at a time.");
+  L.push(hasCode ? "2. Step-by-step working – trace the code line by line, showing the value of each variable as it changes." : "2. Step-by-step working – reason through the question one step at a time.");
   L.push("3. Answer – state the correct answer clearly" + (q.type==="mcq"||q.type==="multi" ? " (with the option letter)." : "."));
-  if (q.type==="mcq"||q.type==="multi") L.push("4. Why the other options are wrong – one short line each.");
-  else L.push("4. Common mistake – the most likely wrong answer and why it's wrong.");
+  L.push(q.type==="mcq"||q.type==="multi" ? "4. Why the other options are wrong – one short line each." : "4. Common mistake – the most likely wrong answer and why it's wrong.");
   L.push("5. Exam tip – one short tip to remember for similar questions.");
-  L.push("");
-  L.push("Keep it short and beginner-friendly. Only use concepts from an introductory C course (variables, selection, loops, arrays, strings and functions).");
+  L.push(""); L.push(SCOPE_LINE);
   return L.join("\n");
 }
-
 function aiLabel(){ const n=AI_PROVIDERS[aiChoice].name; return state.submitted ? "Explain with " + n : "Hint from " + n; }
 function refreshAiButtons(){ document.querySelectorAll(".ai-btn .ai-name").forEach(s=>s.textContent=aiLabel()); }
 function toast(msg){
@@ -889,14 +1251,12 @@ function showPromptBox(q, text){
   const box=document.querySelector(`#q${q.n} .ai-fallback`); if(!box) return;
   box.hidden=false; const ta=box.querySelector("textarea"); ta.value=text; ta.focus(); ta.select();
 }
-async function copyText(text){
-  try { await navigator.clipboard.writeText(text); return true; } catch(e){ return false; }
-}
+async function copyText(text){ try { await navigator.clipboard.writeText(text); return true; } catch(e){ return false; } }
 function aiButtonHtml(q){
   return `<div class="qtools"><a class="ai-btn" href="#" target="_blank" rel="noopener" data-i="${q.i}">
     <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 1.5l1.9 4.6 4.6 1.9-4.6 1.9L10 14.5l-1.9-4.6L3.5 8l4.6-1.9z" fill="currentColor"/><path d="M15.5 13l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor"/></svg>
     <span class="ai-name">${aiLabel()}</span></a></div>
-    <div class="ai-fallback" hidden><p>Copy this prompt and paste it into ${"{AI}"}:</p><textarea readonly rows="6" aria-label="AI prompt"></textarea></div>`;
+    <div class="ai-fallback" hidden><p>Copy this prompt and paste it into your AI:</p><textarea readonly rows="6" aria-label="AI prompt"></textarea></div>`;
 }
 document.addEventListener("click", async e=>{
   const a=e.target.closest(".ai-btn"); if(!a) return;
@@ -923,7 +1283,49 @@ function updateAiNote(){
   $("#aiNote").textContent = mode + " " + (p.prefill ? `Opens ${p.name} with the question typed in.` : `${p.name} can't be pre-filled, so the prompt is copied for you to paste.`);
 }
 
-load(); build(); progress(); initAiPicker(); renderCount(); initCounter();
+/* ---------- shared attempts counter (CounterAPI) ---------- */
+const COUNTER_URL = "https://api.counterapi.dev/v2/chandula-navods-team-6066/counter-2";
+// Anyone can read this key in the page source. If the counter is public in CounterAPI, set this to "".
+const COUNTER_KEY = "ut_tyJqQcJYj0blnEt5TWmcJYg84OeyNfbxgeMiiLi8";
+const counter = {value:null, ok:false, justCounted:false};
+function readCount(j){
+  const d = (j && typeof j==="object" && j.data && typeof j.data==="object") ? j.data : (j||{});
+  if (typeof d.count==="number") return d.count;
+  if (typeof d.value==="number") return d.value;
+  if (typeof d.up_count==="number") return d.up_count - (Number(d.down_count)||0);
+  return null;
+}
+async function counterFetch(path){
+  const url = COUNTER_URL + path;
+  let r;
+  try { r = await fetch(url, {cache:"no-store"}); } catch(e){ console.warn("[counter] request failed without key", e); r = null; }
+  if ((!r || r.status===401 || r.status===403) && COUNTER_KEY){
+    r = await fetch(url, {headers:{Authorization:"Bearer "+COUNTER_KEY}, cache:"no-store"});
+  }
+  if (!r || !r.ok) throw new Error("HTTP " + (r ? r.status : "network"));
+  const j = await r.json(); const v = readCount(j);
+  if (v===null) { console.warn("[counter] unexpected response", j); throw new Error("shape"); }
+  return v;
+}
+function renderCount(note){
+  $("#takenNum").textContent = counter.value===null ? "–" : counter.value;
+  $("#takenLabel").textContent = counter.value===1 ? "attempt at this quiz so far" : "attempts at this quiz so far";
+  if(note!==undefined){ $("#takenNote").textContent=note; return; }
+  if(!counter.ok){ $("#takenNote").textContent="Loading the count…"; return; }
+  $("#takenNote").textContent = counter.justCounted ? "Your attempt was counted. Every submit, including retakes, adds one."
+    : (counter.value ? "Every submit, including retakes, adds one to the count." : "No attempts yet. Be the first to submit.");
+}
+async function initCounter(){
+  try{ counter.value = await counterFetch(""); counter.ok=true; renderCount(); }
+  catch(e){ console.warn("[counter] load failed:", e.message); renderCount("The count couldn't be loaded right now."); }
+}
+async function recordCompletion(){
+  counter.justCounted=false;
+  try{ counter.value = await counterFetch("/up"); counter.ok=true; counter.justCounted=true; renderCount(); }
+  catch(e){ console.warn("[counter] up failed:", e.message); renderCount("Your result couldn't be added to the count. Check your connection."); }
+}
+
+load(); initFilter(); build(); progress(); initAiPicker(); renderCount(); initCounter();
 </script>
 </body>
 </html>
